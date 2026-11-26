@@ -1,175 +1,100 @@
 export const company = {
-  name: 'Hoshimi',
-  kanji: '星見',
-  tagline: 'AI for everyone. Everywhere. For everything. Born in Tokyo.',
+  name: 'Nijiro',
+  kanji: '虹',
+  jpTagline: 'AIを、すべての人へ。',
+  tagline: 'AI for every person, crafted in Tokyo.',
   vision:
-    'A world where AI is used everywhere — where every person has AI by their side, gets real help from it every day, and where AI can take on any task so people are free to focus on what matters to them.',
-  goal:
-    'Expand our business to every corner of the world and grow into one of the top-class AI companies on the planet.',
+    'We imagine a world where AI is used everywhere. Every person has AI by their side and gets real help from it each day, and AI takes care of the work so people can focus on what truly matters.',
+  goal: 'From Tokyo to every corner of the world: grow into one of the top-class AI companies on the planet.',
   founded: 2026,
-  city: 'Tokyo',
-  email: 'hello@hoshimi.ai',
-  careersEmail: 'careers@hoshimi.ai',
-  phone: '+81 3-6457-2918',
-  phoneHref: '+81364572918',
-  address: 'Shibuya-ku, Tokyo 150-0002, Japan',
+  email: 'hello@nijiro.ai',
+  phone: '+81 3-5843-1176',
+  phoneHref: '+81358431176',
+  address: 'Minato-ku, Tokyo 106-0032, Japan',
 };
 
-/** Hiring manager booking link (Calendly). */
-export const hiringCallUrl = 'https://calendly.com/danielkenji53/30min';
+export const meeting = {
+  url: 'https://calendly.com/vien9381nguyen/30min',
+  host: 'Vien Nguyen',
+  hostJp: 'ヴィエン・グエン',
+  role: 'Hiring Manager',
+  initials: 'VN',
+  length: '30 min',
+};
 
 export const nav = [
-  { id: 'about', label: 'About' },
-  { id: 'platform', label: 'Platform' },
-  { id: 'work', label: 'Work' },
-  { id: 'global', label: 'Global' },
-  { id: 'team', label: 'Team' },
-  { id: 'careers', label: 'Careers' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'philosophy', label: 'Philosophy', jp: '理念' },
+  { id: 'arts', label: 'Platform', jp: '技' },
+  { id: 'emaki', label: 'Work', jp: '実績' },
+  { id: 'world', label: 'Global', jp: '世界' },
+  { id: 'people', label: 'Team', jp: '仲間' },
+  { id: 'join', label: 'Careers', jp: '採用' },
+  { id: 'contact', label: 'Contact', jp: '連絡' },
 ];
 
+export const heroWords = ['everything.', 'your business.', 'your day.', 'the world’s work.'];
+
 export const stats = [
-  { value: 2026, suffix: '', decimals: 0, label: 'Founded in Tokyo, Japan' },
-  { value: 90, suffix: '+', label: 'Languages our AI understands' },
-  { value: 120, suffix: '+', label: 'Countries on our expansion roadmap' },
-  { value: 24, suffix: '/7', label: 'AI that works for you, every hour' },
+  { value: 2026, suffix: '', label: 'Founded in Tokyo', jp: '創業' },
+  { value: 90, suffix: '+', label: 'Languages understood', jp: '言語' },
+  { value: 120, suffix: '+', label: 'Countries on our path', jp: '国' },
+  { value: 24, suffix: '/7', label: 'AI at your side', jp: '常時' },
 ];
 
 export const pillars = [
-  {
-    tag: '01 — Vision',
-    title: 'AI for every human',
-    text: 'Everyone, everywhere, uses AI and gets help from it. No expertise needed, no barriers, no one left behind.',
-    color: 'pink',
-  },
-  {
-    tag: '02 — Mission',
-    title: 'AI that handles everything',
-    text: 'We build AI that can take care of work end to end, from writing and research to running operations, so people get their time back.',
-    color: 'violet',
-  },
-  {
-    tag: '03 — Goal',
-    title: 'Top-class, worldwide',
-    text: 'From Tokyo to every market on Earth: grow into one of the world’s top-class AI companies, trusted by billions.',
-    color: 'cyan',
-  },
+  { kanji: '夢', reading: 'yume', tag: 'Vision', title: 'AI for every human', text: 'Everyone, everywhere, uses AI and gets help from it. No expertise needed, no one left behind.' },
+  { kanji: '道', reading: 'michi', tag: 'Mission', title: 'AI that handles everything', text: 'We build AI that takes care of work end to end, so people get their time back for what they love.' },
+  { kanji: '頂', reading: 'itadaki', tag: 'Goal', title: 'The summit, worldwide', text: 'Expand across the whole world and grow into a top-class AI company, trusted by billions.' },
 ];
 
 export const values = [
-  { title: 'Human first', text: 'AI works for people. Every product decision starts with a real human need.' },
-  { title: 'Radically accessible', text: 'Affordable, multilingual, and simple enough for anyone to use on day one.' },
-  { title: 'Monozukuri craftsmanship', text: 'Japanese attention to detail, quality and safety in every line of code.' },
-  { title: 'Think planet-scale', text: 'We design for billions of users across every language, culture and device.' },
+  { num: '壱', title: 'Omotenashi', jp: 'おもてなし', text: 'Anticipate needs before they are spoken. AI should feel like gracious hospitality.' },
+  { num: '弐', title: 'Kaizen', jp: '改善', text: 'Small improvements, shipped every day, compound into world-class products.' },
+  { num: '参', title: 'Monozukuri', jp: 'ものづくり', text: 'Craftsmanship in every detail, from model weights to the last pixel.' },
+  { num: '肆', title: 'Wa', jp: '和', text: 'Harmony between people and AI, across every language and culture.' },
 ];
 
 export const products = [
-  {
-    name: 'Hoshimi Assist',
-    kind: 'Personal AI',
-    text: 'A personal assistant in 90+ languages that writes, plans, learns and gets things done for you, on any device.',
-    icon: 'spark',
-    grad: 'g-pink',
-  },
-  {
-    name: 'Hoshimi Agents',
-    kind: 'Autonomous work',
-    text: 'Autonomous AI agents that run whole workflows end to end: support, sales ops, finance and back-office.',
-    icon: 'agent',
-    grad: 'g-violet',
-  },
-  {
-    name: 'Hoshimi Vision',
-    kind: 'Computer vision',
-    text: 'See and understand the physical world: inspection, medical imaging, retail analytics and smart cities.',
-    icon: 'eye',
-    grad: 'g-cyan',
-  },
-  {
-    name: 'Hoshimi Voice',
-    kind: 'Speech AI',
-    text: 'Natural, real-time voice AI for call centers, cars and homes, with human-like conversations in any accent.',
-    icon: 'wave',
-    grad: 'g-orange',
-  },
-  {
-    name: 'Hoshimi Studio',
-    kind: 'Build & fine-tune',
-    text: 'Train, fine-tune and deploy custom models on your own data, without code and with enterprise guardrails.',
-    icon: 'cube',
-    grad: 'g-lime',
-  },
-  {
-    name: 'Hoshimi Edge',
-    kind: 'On-device AI',
-    text: 'Compact models that run offline on phones, sensors and machines, bringing AI to places without internet.',
-    icon: 'chip',
-    grad: 'g-sunset',
-  },
+  { kanji: '助', name: 'Nijiro Assist', kind: 'Personal AI', text: 'A personal assistant in 90+ languages that writes, plans, learns and gets things done on any device.' },
+  { kanji: '働', name: 'Nijiro Agents', kind: 'Autonomous work', text: 'AI agents that run whole workflows end to end: support, sales operations, finance and back office.' },
+  { kanji: '視', name: 'Nijiro Vision', kind: 'Computer vision', text: 'Understand the physical world through inspection, medical imaging, retail analytics and smart cities.' },
+  { kanji: '声', name: 'Nijiro Voice', kind: 'Speech AI', text: 'Real-time voice AI for call centers, cars and homes, with natural conversation in any accent.' },
+  { kanji: '創', name: 'Nijiro Studio', kind: 'Build & fine-tune', text: 'Train and deploy custom models on your own data, with no code and enterprise guardrails.' },
+  { kanji: '端', name: 'Nijiro Edge', kind: 'On-device AI', text: 'Compact models that run offline on phones, sensors and machines, bringing AI everywhere.' },
 ];
 
 export const process = [
-  { step: '01', title: 'Discover', text: 'We map your people, processes and data to find where AI creates the most value.' },
-  { step: '02', title: 'Design', text: 'Our team designs AI agents and experiences tailored to your goals and your users.' },
-  { step: '03', title: 'Deploy', text: 'Launch in weeks, not years, on secure cloud, on-premise or right at the edge.' },
-  { step: '04', title: 'Scale', text: 'Expand across teams and countries as AI keeps learning and improving every day.' },
+  { num: '一', jp: '発見', title: 'Discover', text: 'We listen first, mapping your people, processes and data to find where AI creates the most value.' },
+  { num: '二', jp: '設計', title: 'Design', text: 'We design AI agents and experiences shaped around your goals and the people who will use them.' },
+  { num: '三', jp: '実装', title: 'Deploy', text: 'Launch in weeks, not years, on secure cloud, on-premise or at the edge.' },
+  { num: '四', jp: '拡大', title: 'Scale', text: 'Expand across teams and countries as the AI keeps learning and improving every day.' },
 ];
 
 export const work = [
-  {
-    title: 'MedFlow',
-    sector: 'Healthcare',
-    result: '63% faster diagnosis',
-    text: 'AI triage and imaging support for partner hospitals across Japan and Southeast Asia.',
-    img: '/images/work-health.svg',
-  },
-  {
-    title: 'LedgerMind',
-    sector: 'Finance',
-    result: '$1.2B fraud blocked',
-    text: 'Real-time risk agents protecting millions of bank customers.',
-    img: '/images/work-finance.svg',
-  },
-  {
-    title: 'TutorVerse',
-    sector: 'Education',
-    result: '9M students tutored',
-    text: 'A free personal AI tutor in 42 languages for students everywhere.',
-    img: '/images/work-education.svg',
-  },
-  {
-    title: 'GreenYield',
-    sector: 'Agriculture',
-    result: '+28% crop yield',
-    text: 'Satellite and Edge AI helping smallholder farmers plan every season.',
-    img: '/images/work-agri.svg',
-  },
-  {
-    title: 'RouteGenius',
-    sector: 'Logistics',
-    result: '41% lower fuel costs',
-    text: 'Autonomous planning agents for fleets moving millions of parcels a day.',
-    img: '/images/work-logistics.svg',
-  },
-  {
-    title: 'CityPulse',
-    sector: 'Public sector',
-    result: '2.3× faster services',
-    text: 'AI citizen assistants running permits, benefits and support for smart cities.',
-    img: '/images/work-city.svg',
-  },
+  { kanji: '医', title: 'MedFlow', sector: 'Healthcare', result: '63% faster diagnosis', text: 'AI triage and imaging support for partner hospitals.', img: '/art/scene-wave.svg' },
+  { kanji: '金', title: 'LedgerMind', sector: 'Finance', result: '$1.2B fraud blocked', text: 'Real-time risk agents that protect bank customers.', img: '/art/scene-moon.svg' },
+  { kanji: '学', title: 'TutorVerse', sector: 'Education', result: '9M students tutored', text: 'A free AI tutor in 42 languages for every student.', img: '/art/scene-sakura.svg' },
+  { kanji: '農', title: 'GreenYield', sector: 'Agriculture', result: '+28% crop yield', text: 'Satellite and edge AI helping farmers plan each season.', img: '/art/scene-bamboo.svg' },
+  { kanji: '流', title: 'RouteGenius', sector: 'Logistics', result: '41% lower fuel costs', text: 'Planning agents for fleets moving millions of parcels.', img: '/art/scene-fuji.svg' },
+  { kanji: '街', title: 'CityPulse', sector: 'Public sector', result: '2.3× faster services', text: 'AI citizen assistants for permits, benefits and support.', img: '/art/scene-torii.svg' },
 ];
 
-/** Tokyo HQ plus the hubs on our expansion roadmap. */
+export const testimonials = [
+  { quote: 'Nijiro agents resolve most of our customer requests instantly, in dozens of languages. Our team finally works on what matters.', name: 'Priya Raman', role: 'COO, NovaRetail Group' },
+  { quote: 'From pilot to rollout in eleven weeks. The most thoughtful AI partner we have ever worked with.', name: 'Thomas Becker', role: 'CDO, Helix Bank' },
+  { quote: 'Every student in our district now has a personal tutor. The results, and the smiles, speak for themselves.', name: 'Amara Nwosu', role: 'Director, BrightPath Schools' },
+];
+
+/** Tokyo HQ plus planned hubs. */
 export const hubs = [
   { name: 'Tokyo', lon: 139.7, lat: 35.7, hq: true },
   { name: 'Seoul', lon: 127, lat: 37.5 },
-  { name: 'Shanghai', lon: 121.5, lat: 31.2 },
+  { name: 'Taipei', lon: 121.5, lat: 25 },
+  { name: 'Ho Chi Minh City', lon: 106.7, lat: 10.8 },
   { name: 'Singapore', lon: 103.8, lat: 1.35 },
   { name: 'Bangalore', lon: 77.6, lat: 13 },
   { name: 'Dubai', lon: 55.3, lat: 25.2 },
   { name: 'Nairobi', lon: 36.8, lat: -1.3 },
-  { name: 'Lagos', lon: 3.4, lat: 6.5 },
   { name: 'Berlin', lon: 13.4, lat: 52.5 },
   { name: 'London', lon: -0.1, lat: 51.5 },
   { name: 'New York', lon: -74, lat: 40.7 },
@@ -179,88 +104,55 @@ export const hubs = [
 ];
 
 export const roadmap = [
-  { year: '2026', title: 'Founded in Tokyo', text: 'Hoshimi is born in Shibuya with one mission: AI for every person on Earth.', now: true },
-  { year: '2027', title: 'Launch across Japan', text: 'Hoshimi Assist and Agents go live for people and businesses nationwide.' },
-  { year: '2028', title: 'Asia-Pacific', text: 'Hubs open in Seoul, Singapore, Bangalore and Sydney.' },
-  { year: '2029', title: '50+ countries', text: 'Expansion into Europe, the Middle East, Africa and the Americas.' },
-  { year: '2030', title: '1 billion people', text: 'AI in the hands of one billion people, in their own language.' },
-  { year: '2032', title: 'Top-class global AI company', text: 'A world leader in AI, with a presence in every country on the planet.' },
+  { year: '2026', era: '令和八年', title: 'Founded in Tokyo', text: 'Nijiro is born in Minato with one mission: AI for every person.', now: true },
+  { year: '2027', era: '令和九年', title: 'Japan launch', text: 'Assist and Agents go live for people and businesses nationwide.' },
+  { year: '2028', era: '令和十年', title: 'Asia-Pacific', text: 'Hubs in Seoul, Taipei, Ho Chi Minh City, Singapore and Sydney.' },
+  { year: '2029', era: '令和十一年', title: '50+ countries', text: 'Expansion across Europe, the Middle East, Africa and the Americas.' },
+  { year: '2030', era: '令和十二年', title: '1 billion people', text: 'AI in the hands of a billion people, in their own language.' },
+  { year: '2032', era: '令和十四年', title: 'Top-class global AI', text: 'A world leader in AI with a presence in every country.' },
 ];
 
-export const team = [
-  { name: 'Haruto Takahashi', role: 'Co-founder & CEO', bio: 'Former AI research lead. Believes AI should be as universal as electricity.', grad: 'g-pink' },
-  { name: 'Yuki Nakamura', role: 'Co-founder & CTO', bio: 'Built planet-scale infrastructure serving billions of requests a day.', grad: 'g-violet' },
-  { name: 'Dr. Mei Tanaka', role: 'Chief Scientist', bio: 'Pioneer in multilingual foundation models and efficient learning.', grad: 'g-cyan' },
-  { name: 'Ren Kobayashi', role: 'Chief Product Officer', bio: 'Turns cutting-edge research into products people love daily.', grad: 'g-orange' },
-  { name: 'Sakura Watanabe', role: 'Head of Design', bio: 'Crafts AI experiences that feel simple, human and delightful.', grad: 'g-lime' },
-  { name: 'Kenji Yamamoto', role: 'VP, Global Expansion', bio: 'Has launched products across Asia, Europe and the Americas.', grad: 'g-sunset' },
-  { name: 'Aoi Suzuki', role: 'Head of AI Safety', bio: 'Leads our responsible AI, alignment and trust programs.', grad: 'g-violet' },
-  { name: 'Daichi Ito', role: 'Head of Partnerships', bio: 'Connects Hoshimi with governments, enterprises and global partners.', grad: 'g-pink' },
+export type Member = { name: string; jp: string; role: string; bio: string; hiring?: boolean };
+
+export const team: Member[] = [
+  { name: 'Sota Morimoto', jp: '森本 蒼太', role: 'Co-founder & CEO', bio: 'Former AI research lead who believes AI should be as universal as electricity.' },
+  { name: 'Hana Fujimoto', jp: '藤本 花', role: 'Co-founder & CTO', bio: 'Built planet-scale systems that serve billions of requests every day.' },
+  { name: 'Dr. Kaito Ishikawa', jp: '石川 海斗', role: 'Chief Scientist', bio: 'Pioneer in multilingual foundation models and efficient learning.' },
+  { name: 'Yui Hayashi', jp: '林 結衣', role: 'Chief Product Officer', bio: 'Turns cutting-edge research into products people love using daily.' },
+  { name: 'Riku Matsumoto', jp: '松本 陸', role: 'Head of Design', bio: 'Crafts calm, beautiful AI experiences rooted in Japanese aesthetics.' },
+  { name: 'Emi Okada', jp: '岡田 恵美', role: 'VP, Global Expansion', bio: 'Has launched products across Asia, Europe and the Americas.' },
+  { name: 'Takumi Inoue', jp: '井上 拓海', role: 'Head of AI Safety', bio: 'Leads responsible AI, alignment and trust programs.' },
+  { name: 'Nanami Kimura', jp: '木村 七海', role: 'Head of Partnerships', bio: 'Connects Nijiro with governments, enterprises and partners worldwide.' },
   {
-    name: 'Akira Sato',
+    name: 'Vien Nguyen',
+    jp: 'ヴィエン・グエン',
     role: 'Hiring Manager',
-    bio: 'Your first point of contact. Book a 30-minute call to talk about roles, culture and growth at Hoshimi.',
-    grad: 'g-cyan',
+    bio: 'Your first point of contact at Nijiro. Book a 30-minute call to talk about roles, culture and growth.',
     hiring: true,
   },
 ];
 
-export const testimonials = [
-  {
-    quote: 'Hoshimi agents now resolve most of our customer requests instantly, in dozens of languages. Our team finally works on what matters.',
-    name: 'Priya Raman',
-    role: 'COO, NovaRetail Group',
-  },
-  {
-    quote: 'We went from pilot to rollout in eleven weeks. It is the most capable AI partner we have ever worked with.',
-    name: 'Thomas Becker',
-    role: 'Chief Digital Officer, Helix Bank',
-  },
-  {
-    quote: 'Every student in our district now has a personal tutor. The results, and the smiles, speak for themselves.',
-    name: 'Amara Nwosu',
-    role: 'Director, BrightPath Schools',
-  },
-];
-
 export const perks = [
-  'Hybrid in Tokyo or remote worldwide',
-  'Top-of-market salary & stock options',
-  'Unlimited AI compute for side projects',
-  'Visa & relocation support to Japan',
+  'Hybrid in Tokyo or fully remote',
+  'Top-of-market salary and stock options',
+  'Unlimited AI compute for your own ideas',
+  'Visa and relocation support to Japan',
   '¥600k yearly learning budget',
-  'Full health, family & wellness cover',
+  'Full health and family cover',
 ];
 
 export const roles = [
   { title: 'Founding ML Research Scientist', team: 'Research', place: 'Tokyo / Remote' },
-  { title: 'Founding Software Engineer, Agents', team: 'Engineering', place: 'Tokyo / Remote' },
+  { title: 'Founding Engineer, AI Agents', team: 'Engineering', place: 'Tokyo / Remote' },
   { title: 'Product Designer, AI Experiences', team: 'Design', place: 'Tokyo' },
   { title: 'Global Expansion Lead', team: 'Business', place: 'Tokyo · Singapore' },
   { title: 'AI Safety Engineer', team: 'Trust & Safety', place: 'Tokyo / Remote' },
 ];
 
 export const faqs = [
-  {
-    q: 'Who can use Hoshimi?',
-    a: 'Everyone. Hoshimi Assist will have a free plan for individuals, and our platform scales from startups to governments. It works in 90+ languages and on any device.',
-  },
-  {
-    q: 'Can AI really handle my whole workflow?',
-    a: 'In many cases, yes. Hoshimi Agents can plan, act across your tools and report back. You stay in control with approvals, guardrails and full audit logs.',
-  },
-  {
-    q: 'How do you keep my data safe?',
-    a: 'Your data is encrypted, never used to train shared models without consent, and can be hosted in-region. Security and privacy are built in from day one.',
-  },
-  {
-    q: 'Do you operate in my country?',
-    a: 'We start in Japan and are expanding across Asia and the world quickly. Contact us and our team will help you get early access.',
-  },
-  {
-    q: 'How can I join the team?',
-    a: 'Book a 30-minute call directly with our hiring manager, Akira Sato, using the “Book a call” button. No cover letter needed.',
-  },
+  { q: 'Who can use Nijiro?', a: 'Everyone. Nijiro Assist will have a free plan for individuals, and the platform scales from startups to governments, in 90+ languages on any device.' },
+  { q: 'Can AI really handle my whole workflow?', a: 'In many cases, yes. Nijiro Agents plan, act across your tools and report back, while you stay in control with approvals, guardrails and audit logs.' },
+  { q: 'How do you keep my data safe?', a: 'Data is encrypted, never used to train shared models without consent, and can be hosted in-region. Security is built in from day one.' },
+  { q: 'Do you operate in my country?', a: 'We begin in Japan and are expanding across Asia and the world. Contact us for early access.' },
+  { q: 'How can I join the team?', a: 'Book a 30-minute call directly with our hiring manager, Vien Nguyen. No cover letter needed.' },
 ];
-
-export const offices = [{ city: 'Tokyo', note: 'Global HQ', addr: company.address }];

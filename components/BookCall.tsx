@@ -2,16 +2,16 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { hiringCallUrl } from '../lib/content';
+import { meeting } from '../lib/content';
 import Icon from './Icon';
 
-/** Button that opens a Calendly booking popup with the hiring manager. */
-export default function BookCall({ className = 'btn btn-primary', children }: { className?: string; children?: ReactNode }) {
+/** Opens a Calendly popup to book a 30-minute call with Vien Nguyen. */
+export default function BookCall({ className = 'btn btn-shu', children }: { className?: string; children?: ReactNode }) {
   const [open, setOpen] = useState(false);
-  const [src, setSrc] = useState(hiringCallUrl);
+  const [src, setSrc] = useState(meeting.url);
 
   useEffect(() => {
-    setSrc(`${hiringCallUrl}?embed_type=Inline&hide_gdpr_banner=1&embed_domain=${window.location.host}`);
+    setSrc(`${meeting.url}?embed_type=Inline&hide_gdpr_banner=1&embed_domain=${window.location.host}`);
   }, []);
 
   useEffect(() => {
@@ -27,35 +27,40 @@ export default function BookCall({ className = 'btn btn-primary', children }: { 
 
   return (
     <>
-      <button type="button" className={className} onClick={() => setOpen(true)}>
+      <button type="button" className={className} onClick={() => setOpen(true)} data-cursor="予約 Book">
         {children ?? (
           <>
-            <Icon name="phone" size={16} /> Book a call
+            <span className="btn-jp">予約</span> Book a call
           </>
         )}
       </button>
       {open &&
         createPortal(
-          <div className="modal" role="dialog" aria-modal="true" aria-label="Book a call with our hiring manager" onClick={() => setOpen(false)}>
+          <div className="modal" role="dialog" aria-modal="true" aria-label={`Book a call with ${meeting.host}`} onClick={() => setOpen(false)}>
             <div className="modal-card" onClick={(e) => e.stopPropagation()}>
               <div className="modal-head">
-                <div className="modal-person">
-                  <span className="avatar-sm g-cyan">AS</span>
+                <div className="modal-who">
+                  <span className="modal-seal">{meeting.initials}</span>
                   <div>
-                    <strong>Akira Sato · Hiring Manager</strong>
-                    <span>30-minute call · Video</span>
+                    <span className="modal-kicker">面談のご予約 · Book a call</span>
+                    <strong>
+                      {meeting.host} <em>{meeting.hostJp}</em>
+                    </strong>
+                    <span>
+                      {meeting.role} · {meeting.length} video call
+                    </span>
                   </div>
                 </div>
                 <div className="modal-actions">
-                  <a href={hiringCallUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
+                  <a href={meeting.url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-light btn-sm">
                     Open in new tab
                   </a>
-                  <button type="button" className="modal-close" aria-label="Close" onClick={() => setOpen(false)}>
+                  <button type="button" className="modal-x" aria-label="Close" onClick={() => setOpen(false)}>
                     <Icon name="close" size={20} />
                   </button>
                 </div>
               </div>
-              <iframe className="modal-frame" src={src} title="Book a 30-minute call with Akira Sato" />
+              <iframe className="modal-frame" src={src} title={`Book a ${meeting.length} call with ${meeting.host}`} />
             </div>
           </div>,
           document.body

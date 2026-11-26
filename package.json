@@ -1,16 +1,12 @@
 {
-  "name": "aivora-ai",
+  "name": "nijiro-ai",
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 3001",
     "build": "next build",
-    "start": "next start",
-    "gen:art": "node scripts/generate-art.mjs",
-    "dev:v2": "next dev v2 -p 3001",
-    "build:v2": "next build v2",
-    "start:v2": "next start v2 -p 3001",
-    "gen:art:v2": "node v2/scripts/gen-art.mjs"
+    "start": "next start -p 3001",
+    "gen:art": "node scripts/gen-art.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

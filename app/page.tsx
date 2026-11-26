@@ -2,17 +2,27 @@ import Navbar from '../components/Navbar';
 import Icon from '../components/Icon';
 import WorldMap from '../components/WorldMap';
 import ContactForm from '../components/ContactForm';
-import Logo from '../components/Logo';
 import BookCall from '../components/BookCall';
-import CursorEffects from '../components/effects/CursorEffects';
-import NeuralBackground from '../components/effects/NeuralBackground';
-import HeroSceneLoader from '../components/effects/HeroSceneLoader';
-import { Counter, Magnetic, RevealObserver, RotatingWords, Tilt } from '../components/effects/Interactive';
+import Logo, { Hanko } from '../components/Logo';
+import SakuraField from '../components/effects/SakuraField';
+import Cursor from '../components/effects/Cursor';
+import {
+  Counter,
+  FlipCard,
+  HorizontalScroll,
+  Magnetic,
+  RevealObserver,
+  ScrollProgress,
+  Tilt,
+  ToriiSceneLazy,
+  WordFlip,
+} from '../components/effects/Interactive';
 import {
   company,
   faqs,
+  heroWords,
   hubs,
-  offices,
+  meeting,
   perks,
   pillars,
   process,
@@ -26,308 +36,288 @@ import {
   work,
 } from '../lib/content';
 
-const industries = ['Healthcare', 'Finance', 'Education', 'Retail', 'Logistics', 'Agriculture', 'Government', 'Energy', 'Media', 'Travel', 'Manufacturing', 'Telecom'];
-const partners = ['NOVARETAIL', 'HELIX BANK', 'BRIGHTPATH', 'ORBITAL', 'KINETICA', 'SOLARIS', 'MERIDIAN', 'QUANTA', 'AURORA AIR', 'VERTEX'];
+const KANJI_NUM = ['壱', '弐', '参', '肆', '伍', '陸', '漆', '捌', '玖'];
 
-function SectionHead({ eyebrow, title, text, light = false }: { eyebrow: string; title: React.ReactNode; text?: string; light?: boolean }) {
+/** Family-name characters shown inside each team member's ensō. */
+const sealName = (jp: string) => (jp.includes(' ') ? jp.split(' ')[0] : jp.split('・').pop() ?? jp);
+
+function Heading({ jp, en, title, light = false, center = false }: { jp: string; en: string; title: React.ReactNode; light?: boolean; center?: boolean }) {
   return (
-    <div className={`section-head reveal ${light ? 'light' : ''}`}>
-      <span className="eyebrow">
-        <span className="eyebrow-dot" />
-        {eyebrow}
-      </span>
+    <div className={`heading rv ${light ? 'light' : ''} ${center ? 'center' : ''}`}>
+      <div className="heading-mark">
+        <span className="heading-jp">{jp}</span>
+        <span className="heading-en">{en}</span>
+      </div>
       <h2>{title}</h2>
-      {text && <p>{text}</p>}
     </div>
   );
 }
 
-const initials = (n: string) =>
-  n
-    .replace('Dr. ', '')
-    .split(' ')
-    .map((p) => p[0])
-    .join('')
-    .slice(0, 2);
-
 export default function Home() {
   return (
     <>
-      <NeuralBackground />
-      <CursorEffects />
+      {/* noren curtain intro */}
+      <div className="curtain" aria-hidden>
+        <div className="curtain-panel left">
+          <span>虹</span>
+        </div>
+        <div className="curtain-panel right">
+          <span>NIJIRO</span>
+        </div>
+      </div>
+
+      <SakuraField />
+      <Cursor />
       <RevealObserver />
       <Navbar />
 
       <main id="top">
-        {/* ============================== HERO ============================== */}
+        {/* ================================ HERO ================================ */}
         <section className="hero">
-          <div className="hero-bg" aria-hidden>
-            <div className="aurora a1" />
-            <div className="aurora a2" />
-            <div className="aurora a3" />
-            <div className="hero-brain" />
-            <div className="hero-grid" />
+          <div className="hero-scene">
+            <ToriiSceneLazy />
           </div>
-
-          <div className="container hero-inner">
-            <div className="hero-copy">
-              <span className="pill reveal">
-                <span className="pill-live" /> 東京発 · Founded in Tokyo, 2026 · Now hiring
+          <div className="hero-veil" aria-hidden />
+          <div className="hero-vertical" aria-hidden>
+            <span className="hv-main">
+              誰もが、<span className="tcy">AI</span>と。
+            </span>
+            <span className="hv-sub">東京 · 二〇二六年創業</span>
+          </div>
+          <div className="wrap hero-inner">
+            <p className="eyebrow rv">
+              <span className="eyebrow-line" /> Founded in Tokyo · 2026 · 令和八年
+            </p>
+            <h1 className="rv" style={{ ['--d' as string]: '.1s' }}>
+              <span className="h1-a">AI for everyone.</span>
+              <span className="h1-b">
+                Let AI handle <WordFlip words={heroWords} />
               </span>
-              <h1 className="reveal" style={{ ['--d' as string]: '.08s' }}>
-                AI for everyone.
-                <br />
-                Let AI handle <RotatingWords words={['everything.', 'your business.', 'your busywork.', 'your day.']} />
-              </h1>
-              <p className="hero-sub reveal" style={{ ['--d' as string]: '.16s' }}>
-                {company.vision}
-              </p>
-              <div className="hero-ctas reveal" style={{ ['--d' as string]: '.24s' }}>
-                <Magnetic>
-                  <a href="#platform" className="btn btn-primary btn-lg">
-                    Explore the platform <Icon name="arrow" size={18} />
-                  </a>
-                </Magnetic>
-                <Magnetic>
-                  <a href="#about" className="btn btn-ghost btn-lg">
-                    <span className="play">
-                      <Icon name="play" size={14} />
-                    </span>
-                    Our vision
-                  </a>
-                </Magnetic>
-              </div>
-              <div className="hero-trust reveal" style={{ ['--d' as string]: '.32s' }}>
-                <div className="avatars">
-                  {team.slice(0, 5).map((m) => (
-                    <span key={m.name} className={`avatar-sm ${m.grad}`}>
-                      {initials(m.name)[0]}
-                    </span>
-                  ))}
-                </div>
-                <div>
-                  <strong>Born in Tokyo, built for the world</strong>
-                  <span>A team building AI for 8 billion people</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="hero-visual">
-              <div className="scene">
-                <HeroSceneLoader />
-              </div>
-              <div className="float-card fc-1 glass">
-                <span className="fc-icon g-pink">
-                  <Icon name="agent" size={18} />
-                </span>
-                <div>
-                  <strong>Agent finished</strong>
-                  <span>Q4 report · 3 min</span>
-                </div>
-              </div>
-              <div className="float-card fc-2 glass">
-                <span className="fc-icon g-cyan">
-                  <Icon name="globe" size={18} />
-                </span>
-                <div>
-                  <strong>94 languages</strong>
-                  <span>understood natively</span>
-                </div>
-              </div>
-              <div className="float-card fc-3 glass">
-                <div className="mini-bars">
-                  {[40, 65, 50, 80, 70, 95].map((h, i) => (
-                    <i key={i} style={{ height: `${h}%` }} />
-                  ))}
-                </div>
-                <div>
-                  <strong>+312%</strong>
-                  <span>productivity</span>
-                </div>
-              </div>
+            </h1>
+            <p className="hero-sub rv" style={{ ['--d' as string]: '.2s' }}>
+              {company.vision}
+            </p>
+            <div className="hero-ctas rv" style={{ ['--d' as string]: '.3s' }}>
+              <Magnetic>
+                <BookCall className="btn btn-shu btn-lg">
+                  <span className="btn-jp">予約</span> Book a call with {meeting.host.split(' ')[0]}
+                </BookCall>
+              </Magnetic>
+              <Magnetic>
+                <a href="#arts" className="btn btn-line-light btn-lg" data-cursor="見る Explore">
+                  Explore the platform <Icon name="arrow" size={18} />
+                </a>
+              </Magnetic>
             </div>
           </div>
-
-          <a href="#about" className="scroll-cue" aria-label="Scroll down">
-            <span />
-          </a>
-        </section>
-
-        {/* ============================ MARQUEE ============================= */}
-        <section className="marquee-band" aria-label="Industries and partners">
-          <div className="marquee">
-            <div className="marquee-track">
-              {[...industries, ...industries].map((t, i) => (
-                <span key={i}>
-                  {t} <Icon name="spark" size={16} />
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="marquee reverse">
-            <div className="marquee-track">
-              {[...partners, ...partners].map((t, i) => (
-                <span key={i} className="partner">
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ===================== ABOUT: VISION/MISSION/GOAL ================== */}
-        <section id="about" className="section about">
-          <div className="about-art" aria-hidden />
-          <div className="container">
-            <SectionHead
-              eyebrow="About Hoshimi"
-              title={
-                <>
-                  A world where <span className="grad-text">everyone uses AI</span>, and AI takes care of the rest.
-                </>
-              }
-              text="We founded Hoshimi in Tokyo in 2026 with one belief: AI should not be a privilege. It should be as everyday as electricity, helping every person, in every country, with everything."
-            />
-
-            <div className="pillars">
-              {pillars.map((p, i) => (
-                <div key={p.tag} className="reveal" style={{ ['--d' as string]: `${i * 0.1}s` }}>
-                  <Tilt className={`pillar pillar-${p.color}`}>
-                    <span className="pillar-tag">{p.tag}</span>
-                    <h3 className="pop">{p.title}</h3>
-                    <p>{p.text}</p>
-                    <span className="pillar-orb" />
-                  </Tilt>
-                </div>
-              ))}
-            </div>
-
-            <div className="vision-banner reveal">
-              <div className="vision-quote">
-                <span className="quote-mark">“</span>
-                <p>
-                  Our vision: <strong>AI used widely, by everyone.</strong> Our goal: <strong>expand across the whole world</strong> and grow into a{' '}
-                  <span className="grad-text">top-class AI company</span>.
-                </p>
-                <span className="vision-sign">Haruto Takahashi, Co-founder & CEO</span>
-              </div>
-              <div className="values">
-                {values.map((v, i) => (
-                  <div key={v.title} className="value">
-                    <span className="value-num">0{i + 1}</span>
-                    <div>
-                      <h4>{v.title}</h4>
-                      <p>{v.text}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ============================== STATS ============================= */}
-        <section className="stats-band">
-          <div className="stats-waves" aria-hidden />
-          <div className="container stats">
+          <div className="wrap hero-stats">
             {stats.map((s, i) => (
-              <div key={s.label} className="stat reveal" style={{ ['--d' as string]: `${i * 0.08}s` }}>
+              <div key={s.label} className="hstat rv" style={{ ['--d' as string]: `${0.35 + i * 0.08}s` }}>
+                <span className="hstat-jp">{s.jp}</span>
                 <strong>
-                  <Counter value={s.value} suffix={s.suffix} decimals={s.decimals} />
+                  <Counter value={s.value} suffix={s.suffix} />
                 </strong>
-                <span>{s.label}</span>
+                <span className="hstat-en">{s.label}</span>
               </div>
             ))}
           </div>
+          <a href="#philosophy" className="scroll-cue" aria-label="Scroll down">
+            <span>SCROLL</span>
+            <i />
+          </a>
         </section>
 
-        {/* ============================ PLATFORM ============================ */}
-        <section id="platform" className="section platform">
-          <div className="circuit-bg" aria-hidden />
-          <div className="container">
-            <SectionHead
-              eyebrow="The platform"
+        {/* ============================== MARQUEE ============================== */}
+        <div className="ribbon" aria-hidden>
+          <div className="ribbon-track">
+            {Array.from({ length: 4 }).map((_, k) => (
+              <span key={k}>
+                <b>AIを、すべての人へ</b> <i>●</i> <em>AI for every person</em> <i>●</i> <b>すべてを、AIに</b> <i>●</i> <em>AI that handles everything</em> <i>●</i>
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* ============================= PHILOSOPHY ============================= */}
+        <section id="philosophy" className="sec washi philosophy">
+          <div className="wrap">
+            <div className="philo-top">
+              <div className="enso-wrap rv">
+                <div className="enso" />
+                <span className="enso-text">
+                  夢<small>yume · dream</small>
+                </span>
+              </div>
+              <div className="philo-copy">
+                <Heading
+                  jp="理念"
+                  en="Our philosophy"
+                  title={
+                    <>
+                      A world where <span className="shu">everyone</span> lives with AI.
+                    </>
+                  }
+                />
+                <p className="lead rv">
+                  Nijiro (虹), “rainbow”, was founded in Tokyo in 2026 on one belief: AI should not be a privilege. Like a rainbow, it should appear for everyone, in every country, and help with
+                  everything.
+                </p>
+                <figure className="quote rv">
+                  <blockquote>
+                    Our vision is AI used widely, by everyone. Our goal is to expand across the whole world and grow into a top-class AI company.
+                  </blockquote>
+                  <figcaption>
+                    <span className="sign-seal">森本</span>
+                    <span>
+                      <strong>Sota Morimoto · 森本 蒼太</strong>
+                      Co-founder &amp; CEO
+                    </span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div className="scrolls">
+              {pillars.map((p, i) => (
+                <article key={p.tag} className="kakejiku rv" style={{ ['--d' as string]: `${i * 0.12}s` }}>
+                  <span className="rod top" />
+                  <div className="kj-paper">
+                    <span className="kj-tag">
+                      {KANJI_NUM[i]} · {p.tag}
+                    </span>
+                    <span className="kj-kanji">{p.kanji}</span>
+                    <span className="kj-reading">{p.reading}</span>
+                    <h3>{p.title}</h3>
+                    <p>{p.text}</p>
+                    <span className="kj-seal">{p.kanji}</span>
+                  </div>
+                  <span className="rod bottom" />
+                </article>
+              ))}
+            </div>
+
+            <div className="values">
+              {values.map((v, i) => (
+                <div key={v.title} className="value rv" style={{ ['--d' as string]: `${i * 0.08}s` }}>
+                  <span className="value-num">{v.num}</span>
+                  <h4>
+                    {v.title} <small>{v.jp}</small>
+                  </h4>
+                  <p>{v.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ============================== PLATFORM ============================== */}
+        <section id="arts" className="sec indigo arts">
+          <div className="wrap">
+            <Heading
+              light
+              jp="六つの技"
+              en="The platform"
               title={
                 <>
-                  One platform. <span className="grad-text">Every kind of AI.</span>
+                  Six arts of AI. <span className="gold">One platform.</span>
                 </>
               }
-              text="From a personal assistant in your pocket to autonomous agents running global operations, Hoshimi gives everyone the AI they need."
             />
-            <div className="products">
+            <p className="sec-lead light rv">From a personal assistant in your pocket to agents running global operations, each crafted with care.</p>
+            <div className="arts-grid">
               {products.map((p, i) => (
-                <div key={p.name} className="reveal" style={{ ['--d' as string]: `${(i % 3) * 0.1}s` }}>
-                  <Tilt className="product glass" max={10}>
-                    <span className={`product-icon ${p.grad} pop`}>
-                      <Icon name={p.icon} size={26} />
-                    </span>
-                    <span className="product-kind">{p.kind}</span>
+                <div key={p.name} className="rv" style={{ ['--d' as string]: `${(i % 3) * 0.1}s` }}>
+                  <Tilt className="art-card" max={8}>
+                    <span className="art-glare" aria-hidden />
+                    <span className="art-num">{KANJI_NUM[i]}</span>
+                    <span className="art-kanji">{p.kanji}</span>
+                    <span className="art-kind">{p.kind}</span>
                     <h3>{p.name}</h3>
                     <p>{p.text}</p>
-                    <a href="#contact" className="product-link">
-                      Learn more <Icon name="arrow" size={16} />
+                    <a href="#contact" className="art-link" data-cursor="相談 Ask">
+                      Early access <Icon name="arrow" size={15} />
                     </a>
                   </Tilt>
                 </div>
               ))}
             </div>
-
-            <div className="process reveal">
-              <div className="process-head">
-                <h3>How we work with you</h3>
-                <p>From idea to AI running in production, in weeks.</p>
-              </div>
-              <ol className="process-steps">
-                {process.map((s) => (
-                  <li key={s.step}>
-                    <span className="step-num">{s.step}</span>
-                    <h4>{s.title}</h4>
-                    <p>{s.text}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
           </div>
         </section>
 
-        {/* ============================== WORK ============================== */}
-        <section id="work" className="section work">
-          <div className="container">
-            <SectionHead
-              eyebrow="Our work"
-              title={
-                <>
-                  Real AI, <span className="grad-text">real impact</span>, around the world.
-                </>
-              }
-              text="Flagship programs we are building with our launch partners to help millions of people every day."
-            />
-            <div className="work-grid">
-              {work.map((w, i) => (
-                <article key={w.title} className={`work-card reveal ${i === 0 || i === 3 || i === 4 ? 'wide' : ''}`} style={{ ['--d' as string]: `${(i % 3) * 0.1}s` }}>
-                  <div className="work-img" style={{ backgroundImage: `url(${w.img})` }} />
-                  <div className="work-shade" />
-                  <div className="work-body">
-                    <span className="work-sector">{w.sector}</span>
+        {/* =============================== THE WAY =============================== */}
+        <section className="sec washi way">
+          <div className="way-mountains" aria-hidden />
+          <div className="wrap">
+            <Heading jp="道" en="How we work" title="From first conversation to AI in production, in weeks." center />
+            <ScrollProgress className="path">
+              <span className="path-line" aria-hidden>
+                <span />
+              </span>
+              {process.map((s, i) => (
+                <div key={s.title} className={`step rv ${i % 2 ? 'right' : 'left'}`}>
+                  <span className="step-seal">{s.num}</span>
+                  <div className="step-body">
+                    <span className="step-jp">{s.jp}</span>
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                  </div>
+                </div>
+              ))}
+            </ScrollProgress>
+          </div>
+        </section>
+
+        {/* ================================ EMAKI ================================ */}
+        <section id="emaki" className="emaki">
+          <HorizontalScroll>
+            <div className="emaki-intro">
+              <span className="emaki-v" aria-hidden>
+                絵巻
+              </span>
+              <div>
+                <span className="heading-en">Selected work</span>
+                <h2>
+                  An emaki of <span className="gold">real impact.</span>
+                </h2>
+                <p>Like a picture scroll, each panel tells a story we are writing with our launch partners. Scroll to unroll →</p>
+              </div>
+            </div>
+            {work.map((w, i) => (
+              <article key={w.title} className="panel" data-cursor="絵巻 View">
+                <div className="panel-img" style={{ backgroundImage: `url(${w.img})` }} />
+                <div className="panel-body">
+                  <span className="panel-seal">{w.kanji}</span>
+                  <div>
+                    <span className="panel-meta">
+                      {KANJI_NUM[i]} · {w.sector}
+                    </span>
                     <h3>{w.title}</h3>
                     <p>{w.text}</p>
-                    <span className="work-result">{w.result}</span>
+                    <span className="panel-result">{w.result}</span>
                   </div>
-                </article>
-              ))}
+                </div>
+              </article>
+            ))}
+            <div className="emaki-end">
+              <span>終</span>
+              <p>More stories are being written.</p>
             </div>
+          </HorizontalScroll>
+        </section>
 
-            <div className="testimonials">
+        {/* ================================ VOICES ================================ */}
+        <section className="sec washi voices">
+          <div className="wrap">
+            <Heading jp="お客様の声" en="Voices" title="Words from our partners." center />
+            <div className="voice-grid">
               {testimonials.map((t, i) => (
-                <figure key={t.name} className="testimonial glass reveal" style={{ ['--d' as string]: `${i * 0.1}s` }}>
-                  <div className="stars">★★★★★</div>
-                  <blockquote>“{t.quote}”</blockquote>
+                <figure key={t.name} className="voice rv" style={{ ['--d' as string]: `${i * 0.1}s` }}>
+                  <span className="bracket open">「</span>
+                  <blockquote>{t.quote}</blockquote>
+                  <span className="bracket close">」</span>
                   <figcaption>
-                    <span className={`avatar-sm ${['g-pink', 'g-violet', 'g-cyan'][i]}`}>{initials(t.name)}</span>
-                    <span>
-                      <strong>{t.name}</strong>
-                      {t.role}
-                    </span>
+                    <strong>{t.name}</strong>
+                    {t.role}
                   </figcaption>
                 </figure>
               ))}
@@ -335,274 +325,280 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ============================= GLOBAL ============================= */}
-        <section id="global" className="section global">
-          <div className="global-bg" aria-hidden>
-            <div className="aurora a1" />
-            <div className="aurora a3" />
-          </div>
-          <div className="container">
-            <SectionHead
+        {/* ================================ WORLD ================================ */}
+        <section id="world" className="sec sumi world">
+          <div className="world-sun" aria-hidden />
+          <div className="wrap">
+            <Heading
               light
-              eyebrow="From Tokyo to the world"
+              jp="世界へ"
+              en="From Tokyo to the world"
               title={
                 <>
-                  Born in Tokyo. <span className="grad-text-bright">Growing everywhere.</span>
+                  Rising in Tokyo. <span className="gold">Reaching every shore.</span>
                 </>
               }
-              text={`${company.goal} Starting from our Tokyo headquarters, we are opening ${hubs.length - 1} hubs across every continent.`}
             />
-            <div className="map-wrap reveal">
+            <p className="sec-lead light rv">
+              {company.goal} From our home in Tokyo, we are opening {hubs.length - 1} hubs across every continent.
+            </p>
+            <div className="map-frame rv">
+              <span className="corner tl" />
+              <span className="corner tr" />
+              <span className="corner bl" />
+              <span className="corner br" />
               <WorldMap />
             </div>
-
-            <div className="roadmap">
+            <ol className="timeline">
               {roadmap.map((r, i) => (
-                <div key={r.year} className={`milestone reveal ${r.now ? 'now' : ''}`} style={{ ['--d' as string]: `${i * 0.08}s` }}>
-                  <span className="milestone-year">{r.year}</span>
-                  <span className="milestone-dot" />
-                  <h4>{r.title}</h4>
-                  <p>{r.text}</p>
-                  {r.now && <span className="now-badge">We are here</span>}
-                </div>
+                <li key={r.year} className={`era rv ${r.now ? 'now' : ''}`} style={{ ['--d' as string]: `${i * 0.07}s` }}>
+                  <span className="era-v">{r.era}</span>
+                  <div>
+                    <span className="era-year">{r.year}</span>
+                    <h4>{r.title}</h4>
+                    <p>{r.text}</p>
+                    {r.now && <span className="era-now">今 · Now</span>}
+                  </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
-        {/* ============================== TEAM ============================== */}
-        <section id="team" className="section team">
-          <div className="container">
-            <SectionHead
-              eyebrow="Our team"
+        {/* ================================ PEOPLE ================================ */}
+        <section id="people" className="sec washi people">
+          <div className="wrap">
+            <Heading
+              jp="仲間"
+              en="Our people"
               title={
                 <>
-                  The people making <span className="grad-text">AI for everyone</span> real.
+                  The hands that <span className="shu">craft</span> Nijiro.
                 </>
               }
-              text="A Tokyo-born team of researchers, engineers, designers and builders, united by one mission."
             />
-            <div className="team-grid">
+            <p className="sec-lead rv">A Tokyo-born team of researchers, engineers and designers. Hover or tap a card to turn it over.</p>
+            <div className="people-grid">
               {team.map((m, i) => (
-                <div key={m.name} className="reveal" style={{ ['--d' as string]: `${(i % 3) * 0.08}s` }}>
-                  <Tilt className={`member ${m.hiring ? 'member-hiring' : ''}`} max={14}>
-                    {m.hiring && <span className="hiring-badge">We&apos;re hiring</span>}
-                    <div className={`member-photo ${m.grad}`}>
-                      <span className="member-initials pop">{initials(m.name)}</span>
-                      <span className="member-ring" />
-                    </div>
-                    <h3>{m.name}</h3>
-                    <span className="member-role">{m.role}</span>
-                    <p>{m.bio}</p>
-                    {m.hiring && (
-                      <div className="member-cta">
-                        <BookCall className="btn btn-primary btn-sm">
-                          <Icon name="phone" size={16} /> Book a call with Akira
-                        </BookCall>
+                <div key={m.name} className="rv" style={{ ['--d' as string]: `${(i % 3) * 0.08}s` }}>
+                  <FlipCard
+                    className={m.hiring ? 'is-hiring' : ''}
+                    front={
+                      <div className="shikishi">
+                        {m.hiring && <span className="hire-stamp">採用</span>}
+                        <span className="sk-no">{KANJI_NUM[i]}</span>
+                        <div className="sk-enso">
+                          <span className={`sk-name ${sealName(m.jp).length > 2 ? 'long' : ''}`}>{sealName(m.jp)}</span>
+                        </div>
+                        <h3>{m.name}</h3>
+                        <span className="sk-jp">{m.jp}</span>
+                        <span className="sk-role">{m.role}</span>
+                        {m.hiring && (
+                          <BookCall className="btn btn-shu btn-sm sk-btn">
+                            <span className="btn-jp">予約</span> Book a call
+                          </BookCall>
+                        )}
                       </div>
-                    )}
-                  </Tilt>
+                    }
+                    back={
+                      <div className="sk-back">
+                        <span className="sk-role light">{m.role}</span>
+                        <h3>{m.name}</h3>
+                        <span className="sk-jp light">{m.jp}</span>
+                        <p>{m.bio}</p>
+                        {m.hiring ? (
+                          <BookCall className="btn btn-shu btn-sm">
+                            <span className="btn-jp">予約</span> Book {meeting.length} with {m.name.split(' ')[0]}
+                          </BookCall>
+                        ) : (
+                          <span className="sk-place">東京 · Tokyo</span>
+                        )}
+                      </div>
+                    }
+                  />
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ============================ CAREERS ============================= */}
-        <section id="careers" className="section careers">
-          <div className="container careers-inner">
-            <div className="careers-copy reveal">
-              <span className="eyebrow">
-                <span className="eyebrow-dot" />
-                Careers
-              </span>
-              <h2>
-                Help us put AI in the hands of <span className="grad-text">8 billion people.</span>
-              </h2>
-              <p>We are a brand-new Tokyo startup hiring our founding team across research, engineering, design and global expansion. Join early and shape what the world will use tomorrow.</p>
-              <ul className="perks">
+        {/* ================================= JOIN ================================= */}
+        <section id="join" className="sec sumi join">
+          <div className="wrap join-grid">
+            <div className="join-copy">
+              <Heading
+                light
+                jp="採用"
+                en="Careers"
+                title={
+                  <>
+                    Join the founding team. <span className="gold">Bring AI to eight billion people.</span>
+                  </>
+                }
+              />
+              <ul className="perks rv">
                 {perks.map((p) => (
-                  <li key={p}>
-                    <span className="perk-check">
-                      <Icon name="check" size={14} />
-                    </span>
-                    {p}
-                  </li>
+                  <li key={p}>{p}</li>
                 ))}
               </ul>
+              <div className="invite rv">
+                <span className="invite-v" aria-hidden>
+                  招待状
+                </span>
+                <div className="invite-body">
+                  <span className="invite-kicker">An invitation · {meeting.length}</span>
+                  <strong>Meet {meeting.host}</strong>
+                  <span className="invite-jp">{meeting.hostJp} · 採用担当</span>
+                  <p>Our hiring manager would love to hear your story. Talk roles, culture and growth. No cover letter needed.</p>
+                  <BookCall className="btn btn-shu">
+                    <span className="btn-jp">予約</span> Book a call
+                  </BookCall>
+                </div>
+                <span className="invite-seal">VN</span>
+              </div>
             </div>
-            <div className="roles reveal" style={{ ['--d' as string]: '.12s' }}>
-              {roles.map((r) => (
-                <BookCall key={r.title} className="role glass">
-                  <div>
-                    <h4>{r.title}</h4>
+            <div className="jobs rv" style={{ ['--d' as string]: '.1s' }}>
+              <span className="jobs-head">募集中 · Open roles</span>
+              {roles.map((r, i) => (
+                <BookCall key={r.title} className="job">
+                  <span className="job-n">{KANJI_NUM[i]}</span>
+                  <span className="job-main">
+                    <strong>{r.title}</strong>
                     <span>
                       {r.team} · {r.place}
                     </span>
-                  </div>
-                  <span className="role-arrow">
+                  </span>
+                  <span className="job-go">
                     <Icon name="arrow" size={18} />
                   </span>
                 </BookCall>
               ))}
-              <div className="hiring-card">
-                <span className="avatar-sm g-cyan hiring-avatar">AS</span>
-                <div>
-                  <strong>Talk directly with Akira Sato</strong>
-                  <span>Hiring Manager · 30-minute video call, no cover letter needed</span>
-                </div>
-                <BookCall className="btn btn-light btn-sm" />
-              </div>
             </div>
           </div>
         </section>
 
-        {/* =============================== FAQ ============================== */}
-        <section className="section faq">
-          <div className="container faq-inner">
-            <SectionHead eyebrow="FAQ" title="Questions, answered." text="Can’t find what you’re looking for? Our team is one message away." />
-            <div className="faq-list reveal">
+        {/* ================================= FAQ ================================= */}
+        <section className="sec washi faq">
+          <div className="wrap faq-grid">
+            <div className="faq-side">
+              <Heading jp="問答" en="Questions" title="Questions, answered." />
+              <p className="sec-lead rv">Still curious? Talk to a person on our team.</p>
+              <div className="rv">
+                <BookCall className="btn btn-sumi" />
+              </div>
+            </div>
+            <div className="faq-list rv">
               {faqs.map((f, i) => (
-                <details key={f.q} className="faq-item glass" open={i === 0}>
+                <details key={f.q} className="qa" open={i === 0}>
                   <summary>
-                    {f.q}
-                    <span className="faq-plus" />
+                    <span className="qa-mark">問</span>
+                    <span className="qa-q">{f.q}</span>
+                    <span className="qa-toggle" aria-hidden />
                   </summary>
-                  <p>{f.a}</p>
+                  <div className="qa-a">
+                    <span className="qa-mark gold">答</span>
+                    <p>{f.a}</p>
+                  </div>
                 </details>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ============================= CONTACT ============================ */}
-        <section id="contact" className="section contact">
-          <div className="contact-bg" aria-hidden />
-          <div className="container contact-inner">
-            <div className="contact-copy reveal">
-              <span className="eyebrow">
-                <span className="eyebrow-dot" />
-                Contact
-              </span>
-              <h2>
-                Let’s build your <span className="grad-text">AI future</span> together.
-              </h2>
-              <p>Tell us what you want AI to handle. Our team replies within one business day, in your language.</p>
-              <ul className="contact-list">
+        {/* =============================== CONTACT =============================== */}
+        <section id="contact" className="sec washi-deep contact">
+          <div className="wrap contact-grid">
+            <div className="contact-info">
+              <Heading jp="お問い合わせ" en="Contact" title="Let’s begin a conversation." />
+              <p className="sec-lead rv">Tell us what you want AI to handle. We reply within one business day, in your language.</p>
+              <ul className="info rv">
                 <li>
-                  <span className="ci g-pink">
-                    <Icon name="mail" size={18} />
-                  </span>
-                  <a href={`mailto:${company.email}`}>{company.email}</a>
+                  <span className="info-jp">メール</span>
+                  <a href={`mailto:${company.email}`} data-cursor="送る Email">
+                    {company.email}
+                  </a>
                 </li>
                 <li>
-                  <span className="ci g-violet">
-                    <Icon name="phone" size={18} />
-                  </span>
-                  <a href={`tel:${company.phoneHref}`}>{company.phone}</a>
+                  <span className="info-jp">電話</span>
+                  <a href={`tel:${company.phoneHref}`} data-cursor="電話 Call">
+                    {company.phone}
+                  </a>
+                </li>
+                <li>
+                  <span className="info-jp">本社</span>
+                  <span>{company.address}</span>
                 </li>
               </ul>
-              <div className="contact-call glass">
-                <div>
-                  <strong>Want to join the team?</strong>
-                  <span>Book a call with our hiring manager, Akira Sato.</span>
-                </div>
-                <BookCall className="btn btn-primary btn-sm" />
-              </div>
-              <div className="offices">
-                {offices.map((o) => (
-                  <div key={o.city} className="office glass">
-                    <Icon name="pin" size={18} />
-                    <div>
-                      <strong>
-                        {o.city} <em>{o.note}</em>
-                      </strong>
-                      <span>{o.addr}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
             </div>
-            <div className="reveal" style={{ ['--d' as string]: '.12s' }}>
+            <div className="form-card rv" style={{ ['--d' as string]: '.1s' }}>
               <ContactForm />
             </div>
           </div>
         </section>
 
-        {/* ============================== CTA =============================== */}
-        <section className="cta-band">
-          <div className="container">
-            <div className="cta-card reveal">
-              <div className="cta-glow" aria-hidden />
-              <h2>The future is AI for everyone. Start today.</h2>
-              <p>Be among the first to build the future of AI with Hoshimi, from Tokyo to the world.</p>
-              <div className="cta-actions">
-                <Magnetic>
-                  <a href="#contact" className="btn btn-light btn-lg">
-                    Get early access <Icon name="arrow" size={18} />
-                  </a>
-                </Magnetic>
-                <BookCall className="btn btn-outline-light btn-lg">
-                  <Icon name="phone" size={18} /> Book a call
+        {/* ================================= CTA ================================= */}
+        <section className="cta">
+          <div className="cta-enso" aria-hidden />
+          <div className="wrap cta-inner rv">
+            <span className="cta-brush">さあ、始めよう。</span>
+            <h2>The future is AI for everyone. Begin today.</h2>
+            <div className="cta-btns">
+              <Magnetic>
+                <BookCall className="btn btn-shu btn-lg">
+                  <span className="btn-jp">予約</span> Book a call
                 </BookCall>
-              </div>
+              </Magnetic>
+              <Magnetic>
+                <a href="#contact" className="btn btn-line-light btn-lg">
+                  Get early access <Icon name="arrow" size={18} />
+                </a>
+              </Magnetic>
             </div>
           </div>
         </section>
       </main>
 
-      {/* ============================== FOOTER ============================== */}
+      {/* ================================ FOOTER ================================ */}
       <footer className="footer">
-        <div className="container">
-          <div className="footer-top">
-            <div className="footer-brand">
-              <Logo />
+        <div className="footer-wave" aria-hidden />
+        <div className="wrap">
+          <div className="foot-top">
+            <div className="foot-brand">
+              <Logo uid="foot" />
+              <p className="foot-jp">{company.jpTagline}</p>
               <p>{company.tagline}</p>
-              <form className="newsletter">
-                <input type="email" placeholder="Your email" aria-label="Email for newsletter" />
-                <button type="button" className="btn btn-primary btn-sm">
-                  Subscribe
-                </button>
-              </form>
             </div>
-            <div className="footer-cols">
+            <div className="foot-cols">
               <div>
-                <h5>Company</h5>
-                <a href="#about">About</a>
-                <a href="#team">Team</a>
-                <a href="#careers">Careers</a>
-                <a href="#global">Global</a>
+                <h5>会社 · Company</h5>
+                <a href="#philosophy">Philosophy</a>
+                <a href="#people">Team</a>
+                <a href="#join">Careers</a>
+                <a href="#world">Global</a>
               </div>
               <div>
-                <h5>Platform</h5>
+                <h5>製品 · Platform</h5>
                 {products.slice(0, 4).map((p) => (
-                  <a key={p.name} href="#platform">
+                  <a key={p.name} href="#arts">
                     {p.name}
                   </a>
                 ))}
               </div>
               <div>
-                <h5>Resources</h5>
-                <a href="#work">Case studies</a>
-                <a href="#contact">Documentation</a>
-                <a href="#contact">Trust & safety</a>
-                <a href="#contact">Press</a>
+                <h5>連絡 · Contact</h5>
+                <a href={`tel:${company.phoneHref}`}>{company.phone}</a>
+                <a href={`mailto:${company.email}`}>{company.email}</a>
+                <span>{company.address}</span>
               </div>
             </div>
           </div>
-          <div className="footer-bottom">
-            <span>© {company.founded} Hoshimi AI K.K. · Founded in Tokyo, Japan. All rights reserved.</span>
-            <div className="footer-contact">
-              <a href={`tel:${company.phoneHref}`}>
-                <Icon name="phone" size={16} /> {company.phone}
-              </a>
-              <a href={`mailto:${company.email}`}>
-                <Icon name="mail" size={16} /> {company.email}
-              </a>
-            </div>
+          <div className="foot-word" aria-hidden>
+            NIJIRO
+            <Hanko size={92} uid="big" rough={1} />
           </div>
-          <div className="footer-giant" aria-hidden>
-            HOSHIMI
+          <div className="foot-bottom">
+            <span>© {company.founded} Nijiro AI 株式会社 · Made in Tokyo, Japan</span>
+            <a href="#top">上へ · Back to top ↑</a>
           </div>
         </div>
       </footer>

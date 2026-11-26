@@ -58,35 +58,41 @@ for (let lat = 82; lat > -58; lat -= STEP)
 const hq = hubs.find((h) => h.hq)!;
 const links: [typeof hq, typeof hq][] = [
   ...hubs.filter((h) => !h.hq).map((h) => [hq, h] as [typeof hq, typeof hq]),
-  [hubs[7], hubs[9]],
+  [hubs[7], hubs[8]],
   [hubs[10], hubs[11]],
-  [hubs[5], hubs[8]],
-  [hubs[3], hubs[4]],
-  [hubs[6], hubs[7]],
+  [hubs[6], hubs[9]],
+  [hubs[4], hubs[5]],
 ];
 
-const BELOW = new Set(['Shanghai', 'Singapore']);
+type Place = 'above' | 'below' | 'left' | 'right';
+const PLACE: Record<string, Place> = { Tokyo: 'right', Taipei: 'right', 'Ho Chi Minh City': 'left', Singapore: 'below', Sydney: 'below' };
+const labelProps = (name: string) => {
+  const p = PLACE[name] ?? 'above';
+  if (p === 'right') return { x: 13, y: 4, textAnchor: 'start' as const };
+  if (p === 'left') return { x: -13, y: 4, textAnchor: 'end' as const };
+  if (p === 'below') return { x: 0, y: 24, textAnchor: 'middle' as const };
+  return { x: 0, y: -13, textAnchor: 'middle' as const };
+};
 
 export default function WorldMap() {
   return (
-    <svg className="world-map" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of Hoshimi's Tokyo headquarters and planned global hubs">
+    <svg className="world-map" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of Nijiro's Tokyo headquarters and planned global hubs">
       <defs>
         <linearGradient id="mapdots" x1="0" x2="1">
-          <stop offset="0" stopColor="#ff2e93" />
-          <stop offset=".5" stopColor="#a78bfa" />
-          <stop offset="1" stopColor="#00c2ff" />
+          <stop offset="0" stopColor="#c9a55a" />
+          <stop offset="1" stopColor="#f3d58a" />
         </linearGradient>
         <linearGradient id="arc" x1="0" x2="1">
-          <stop offset="0" stopColor="#ffd60a" />
-          <stop offset="1" stopColor="#ff2e93" />
+          <stop offset="0" stopColor="#f3d58a" />
+          <stop offset="1" stopColor="#e03c1f" />
         </linearGradient>
       </defs>
       <g fill="url(#mapdots)" opacity=".55">
         {dots.map(([x, y], i) => (
-          <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r="1.9" />
+          <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r="1.6" />
         ))}
       </g>
-      <g fill="none" stroke="url(#arc)" strokeWidth="1.4" strokeLinecap="round">
+      <g fill="none" stroke="url(#arc)" strokeWidth="1.5" strokeLinecap="round">
         {links.map(([a, b], i) => {
           const [x1, y1] = project(a.lon, a.lat);
           const [x2, y2] = project(b.lon, b.lat);
@@ -108,7 +114,7 @@ export default function WorldMap() {
           <g key={h.name} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`} className="map-hub">
             <circle r="14" className="hub-pulse" style={{ animationDelay: `${i * 0.2}s` }} />
             <circle r={h.hq ? 6 : 4.5} className={h.hq ? 'hub-core hq' : 'hub-core'} />
-            <text x={h.hq ? 14 : 0} y={BELOW.has(h.name) ? 22 : h.hq ? -8 : -12} textAnchor={h.hq ? 'start' : 'middle'} className={h.hq ? 'hq-label' : ''}>
+            <text {...labelProps(h.name)} className={h.hq ? 'hq-label' : ''}>
               {h.hq ? `${h.name} · HQ` : h.name}
             </text>
           </g>
