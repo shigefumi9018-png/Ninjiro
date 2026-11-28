@@ -62,7 +62,7 @@ export default function Home() {
           <span>虹</span>
         </div>
         <div className="curtain-panel right">
-          <span>NIJIRO</span>
+          <span>NIJIROS</span>
         </div>
       </div>
 
@@ -159,7 +159,7 @@ export default function Home() {
                   }
                 />
                 <p className="lead rv">
-                  Nijiro (虹), “rainbow”, was founded in Tokyo in 2026 on one belief: AI should not be a privilege. Like a rainbow, it should appear for everyone, in every country, and help with
+                  Nijiros takes its name from 虹 (niji), “rainbow”. It was founded in Tokyo in 2026 on one belief: AI should not be a privilege. Like a rainbow, it should appear for everyone, in every country, and help with
                   everything.
                 </p>
                 <figure className="quote rv">
@@ -373,7 +373,7 @@ export default function Home() {
               en="Our people"
               title={
                 <>
-                  The hands that <span className="shu">craft</span> Nijiro.
+                  The hands that <span className="shu">craft</span> Nijiros.
                 </>
               }
             />
@@ -593,11 +593,11 @@ export default function Home() {
             </div>
           </div>
           <div className="foot-word" aria-hidden>
-            NIJIRO
+            NIJIROS
             <Hanko size={92} uid="big" rough={1} />
           </div>
           <div className="foot-bottom">
-            <span>© {company.founded} Nijiro AI 株式会社 · Made in Tokyo, Japan</span>
+            <span>© {company.founded} Nijiros AI 株式会社 · Made in Tokyo, Japan</span>
             <a href="#top">上へ · Back to top ↑</a>
           </div>
         </div>

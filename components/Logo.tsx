@@ -1,4 +1,4 @@
-/** Nijiro brand mark: a vermilion hanko (name seal) stamped with 虹, "rainbow". */
+/** Nijiros brand mark: a vermilion hanko (name seal) stamped with 虹, "rainbow". */
 export function Hanko({ size = 48, uid = 'h', rough = 2.2 }: { size?: number; uid?: string; rough?: number }) {
   return (
     <svg className="hanko" width={size} height={size} viewBox="0 0 64 64" aria-hidden>
@@ -21,10 +21,10 @@ export function Hanko({ size = 48, uid = 'h', rough = 2.2 }: { size?: number; ui
 
 export default function Logo({ onClick, uid = 'h' }: { onClick?: () => void; uid?: string }) {
   return (
-    <a href="#top" className="logo" onClick={onClick} aria-label="Nijiro home" data-cursor="戻る Home">
+    <a href="#top" className="logo" onClick={onClick} aria-label="Nijiros home" data-cursor="戻る Home">
       <Hanko uid={uid} />
       <span className="logo-text">
-        <span className="logo-word">NIJIRO</span>
+        <span className="logo-word">NIJIROS</span>
         <span className="logo-sub">虹 · AI · TOKYO</span>
       </span>
     </a>

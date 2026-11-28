@@ -1,6 +1,6 @@
-# Nijiro AI · 虹
+# Nijiros AI · 虹
 
-Website for **Nijiro**, a Tokyo AI startup founded in 2026, built with Next.js 15, React 19 and React Three Fiber.
+Website for **Nijiros**, a Tokyo AI startup founded in 2026, built with Next.js 15, React 19 and React Three Fiber.
 
 Style: modern Japanese, with sumi ink, washi paper, vermilion and gold, and a 3D torii gate.
 

@@ -76,7 +76,7 @@ const labelProps = (name: string) => {
 
 export default function WorldMap() {
   return (
-    <svg className="world-map" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of Nijiro's Tokyo headquarters and planned global hubs">
+    <svg className="world-map" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of Nijiros' Tokyo headquarters and planned global hubs">
       <defs>
         <linearGradient id="mapdots" x1="0" x2="1">
           <stop offset="0" stopColor="#c9a55a" />

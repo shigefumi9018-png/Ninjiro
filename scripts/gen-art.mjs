@@ -1,4 +1,4 @@
-// Generates the Japanese-style artwork for the Nijiro site.
+// Generates the Japanese-style artwork for the Nijiros site.
 // Run: npm run gen:art   (writes to public/art)
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

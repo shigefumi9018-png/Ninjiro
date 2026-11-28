@@ -1,5 +1,5 @@
 export const company = {
-  name: 'Nijiro',
+  name: 'Nijiros',
   kanji: '虹',
   jpTagline: 'AIを、すべての人へ。',
   tagline: 'AI for every person, crafted in Tokyo.',
@@ -7,7 +7,7 @@ export const company = {
     'We imagine a world where AI is used everywhere. Every person has AI by their side and gets real help from it each day, and AI takes care of the work so people can focus on what truly matters.',
   goal: 'From Tokyo to every corner of the world: grow into one of the top-class AI companies on the planet.',
   founded: 2026,
-  email: 'hello@nijiro.ai',
+  email: 'hello@nijiros.com',
   phone: '+81 3-5843-1176',
   phoneHref: '+81358431176',
   address: 'Minato-ku, Tokyo 106-0032, Japan',
@@ -55,12 +55,12 @@ export const values = [
 ];
 
 export const products = [
-  { kanji: '助', name: 'Nijiro Assist', kind: 'Personal AI', text: 'A personal assistant in 90+ languages that writes, plans, learns and gets things done on any device.' },
-  { kanji: '働', name: 'Nijiro Agents', kind: 'Autonomous work', text: 'AI agents that run whole workflows end to end: support, sales operations, finance and back office.' },
-  { kanji: '視', name: 'Nijiro Vision', kind: 'Computer vision', text: 'Understand the physical world through inspection, medical imaging, retail analytics and smart cities.' },
-  { kanji: '声', name: 'Nijiro Voice', kind: 'Speech AI', text: 'Real-time voice AI for call centers, cars and homes, with natural conversation in any accent.' },
-  { kanji: '創', name: 'Nijiro Studio', kind: 'Build & fine-tune', text: 'Train and deploy custom models on your own data, with no code and enterprise guardrails.' },
-  { kanji: '端', name: 'Nijiro Edge', kind: 'On-device AI', text: 'Compact models that run offline on phones, sensors and machines, bringing AI everywhere.' },
+  { kanji: '助', name: 'Nijiros Assist', kind: 'Personal AI', text: 'A personal assistant in 90+ languages that writes, plans, learns and gets things done on any device.' },
+  { kanji: '働', name: 'Nijiros Agents', kind: 'Autonomous work', text: 'AI agents that run whole workflows end to end: support, sales operations, finance and back office.' },
+  { kanji: '視', name: 'Nijiros Vision', kind: 'Computer vision', text: 'Understand the physical world through inspection, medical imaging, retail analytics and smart cities.' },
+  { kanji: '声', name: 'Nijiros Voice', kind: 'Speech AI', text: 'Real-time voice AI for call centers, cars and homes, with natural conversation in any accent.' },
+  { kanji: '創', name: 'Nijiros Studio', kind: 'Build & fine-tune', text: 'Train and deploy custom models on your own data, with no code and enterprise guardrails.' },
+  { kanji: '端', name: 'Nijiros Edge', kind: 'On-device AI', text: 'Compact models that run offline on phones, sensors and machines, bringing AI everywhere.' },
 ];
 
 export const process = [
@@ -80,7 +80,7 @@ export const work = [
 ];
 
 export const testimonials = [
-  { quote: 'Nijiro agents resolve most of our customer requests instantly, in dozens of languages. Our team finally works on what matters.', name: 'Priya Raman', role: 'COO, NovaRetail Group' },
+  { quote: 'Nijiros agents resolve most of our customer requests instantly, in dozens of languages. Our team finally works on what matters.', name: 'Priya Raman', role: 'COO, NovaRetail Group' },
   { quote: 'From pilot to rollout in eleven weeks. The most thoughtful AI partner we have ever worked with.', name: 'Thomas Becker', role: 'CDO, Helix Bank' },
   { quote: 'Every student in our district now has a personal tutor. The results, and the smiles, speak for themselves.', name: 'Amara Nwosu', role: 'Director, BrightPath Schools' },
 ];
@@ -104,7 +104,7 @@ export const hubs = [
 ];
 
 export const roadmap = [
-  { year: '2026', era: '令和八年', title: 'Founded in Tokyo', text: 'Nijiro is born in Minato with one mission: AI for every person.', now: true },
+  { year: '2026', era: '令和八年', title: 'Founded in Tokyo', text: 'Nijiros is born in Minato with one mission: AI for every person.', now: true },
   { year: '2027', era: '令和九年', title: 'Japan launch', text: 'Assist and Agents go live for people and businesses nationwide.' },
   { year: '2028', era: '令和十年', title: 'Asia-Pacific', text: 'Hubs in Seoul, Taipei, Ho Chi Minh City, Singapore and Sydney.' },
   { year: '2029', era: '令和十一年', title: '50+ countries', text: 'Expansion across Europe, the Middle East, Africa and the Americas.' },
@@ -122,12 +122,12 @@ export const team: Member[] = [
   { name: 'Riku Matsumoto', jp: '松本 陸', role: 'Head of Design', bio: 'Crafts calm, beautiful AI experiences rooted in Japanese aesthetics.' },
   { name: 'Emi Okada', jp: '岡田 恵美', role: 'VP, Global Expansion', bio: 'Has launched products across Asia, Europe and the Americas.' },
   { name: 'Takumi Inoue', jp: '井上 拓海', role: 'Head of AI Safety', bio: 'Leads responsible AI, alignment and trust programs.' },
-  { name: 'Nanami Kimura', jp: '木村 七海', role: 'Head of Partnerships', bio: 'Connects Nijiro with governments, enterprises and partners worldwide.' },
+  { name: 'Nanami Kimura', jp: '木村 七海', role: 'Head of Partnerships', bio: 'Connects Nijiros with governments, enterprises and partners worldwide.' },
   {
     name: 'Vien Nguyen',
     jp: 'ヴィエン・グエン',
     role: 'Hiring Manager',
-    bio: 'Your first point of contact at Nijiro. Book a 30-minute call to talk about roles, culture and growth.',
+    bio: 'Your first point of contact at Nijiros. Book a 30-minute call to talk about roles, culture and growth.',
     hiring: true,
   },
 ];
@@ -150,8 +150,8 @@ export const roles = [
 ];
 
 export const faqs = [
-  { q: 'Who can use Nijiro?', a: 'Everyone. Nijiro Assist will have a free plan for individuals, and the platform scales from startups to governments, in 90+ languages on any device.' },
-  { q: 'Can AI really handle my whole workflow?', a: 'In many cases, yes. Nijiro Agents plan, act across your tools and report back, while you stay in control with approvals, guardrails and audit logs.' },
+  { q: 'Who can use Nijiros?', a: 'Everyone. Nijiros Assist will have a free plan for individuals, and the platform scales from startups to governments, in 90+ languages on any device.' },
+  { q: 'Can AI really handle my whole workflow?', a: 'In many cases, yes. Nijiros Agents plan, act across your tools and report back, while you stay in control with approvals, guardrails and audit logs.' },
   { q: 'How do you keep my data safe?', a: 'Data is encrypted, never used to train shared models without consent, and can be hosted in-region. Security is built in from day one.' },
   { q: 'Do you operate in my country?', a: 'We begin in Japan and are expanding across Asia and the world. Contact us for early access.' },
   { q: 'How can I join the team?', a: 'Book a 30-minute call directly with our hiring manager, Vien Nguyen. No cover letter needed.' },

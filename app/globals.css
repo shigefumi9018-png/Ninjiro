@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Nijiro AI · 虹 — modern Japanese luxury design system
+   Nijiros AI · 虹 — modern Japanese luxury design system
    sumi ink · washi paper · shu vermilion · kin gold · ai indigo
    ========================================================================== */
 :root {
@@ -578,7 +578,7 @@ main, footer { position: relative; z-index: 1; }
 .foot-cols h5 { margin-bottom: 18px; font-family: var(--gothic); font-weight: 500; font-size: 12px; letter-spacing: 0.25em; color: var(--kin); }
 .foot-cols a, .foot-cols span { display: block; padding: 5px 0; font-size: 14.5px; transition: color 0.3s; }
 .foot-cols a:hover { color: var(--kin-2); }
-.foot-word { display: flex; align-items: center; justify-content: center; gap: 0.15em; margin: 70px 0 30px; font-family: var(--mincho); font-weight: 800; font-size: clamp(64px, 15vw, 230px); letter-spacing: 0.12em; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(201, 165, 90, 0.6); transition: color 0.8s var(--ease); user-select: none; }
+.foot-word { display: flex; align-items: center; justify-content: center; gap: 0.15em; margin: 70px 0 30px; font-family: var(--mincho); font-weight: 800; font-size: clamp(56px, 13.2vw, 200px); letter-spacing: 0.12em; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(201, 165, 90, 0.6); transition: color 0.8s var(--ease); user-select: none; }
 .foot-word:hover { color: rgba(201, 165, 90, 0.9); }
 .foot-word .hanko { width: 0.5em; height: 0.5em; }
 .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 24px; border-top: 1px solid rgba(201, 165, 90, 0.2); font-size: 13px; letter-spacing: 0.08em; }
