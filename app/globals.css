@@ -230,7 +230,7 @@ main, footer { position: relative; z-index: 1; }
 .eyebrow { display: flex; align-items: center; gap: 16px; font-size: 13px; letter-spacing: 0.32em; color: var(--kin-2); }
 .eyebrow-line { width: 46px; height: 1px; background: var(--kin); }
 .hero h1 { margin: 26px 0 26px; max-width: 760px; }
-.h1-a { display: block; font-weight: 800; font-size: clamp(54px, 7vw, 108px); line-height: 1.04; letter-spacing: -0.01em; }
+.h1-a { display: block; font-weight: 800; font-size: clamp(50px, 5.6vw, 88px); line-height: 1.04; letter-spacing: -0.01em; }
 .h1-b { display: block; margin-top: 18px; font-weight: 500; font-size: clamp(24px, 2.6vw, 38px); color: rgba(245, 239, 227, 0.92); }
 .flip-words { display: inline-block; position: relative; color: var(--kin-2); }
 .flip-word { display: inline-block; animation: wordIn 0.9s var(--ease) both; }
@@ -666,7 +666,9 @@ main, footer { position: relative; z-index: 1; }
   .hv-sub { display: none; }
   .hero-scene { height: 78svh; }
   .hero-inner { padding: 50vh 0 0; }
-  .h1-a { font-size: 46px; }
+  .h1-a { font-size: 42px; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.22em; gap: 12px; }
+  .eyebrow-line { width: 28px; }
   .h1-b { font-size: 22px; }
   .hero-sub { font-size: 15px; }
   .hero-ctas .magnetic, .hero-ctas .btn { width: 100%; }

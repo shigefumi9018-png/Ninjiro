@@ -47,7 +47,7 @@ export default function BookCall({ className = 'btn btn-shu', children }: { clas
                       {meeting.host} <em>{meeting.hostJp}</em>
                     </strong>
                     <span>
-                      {meeting.role} · {meeting.length} video call
+                      {meeting.role} · {meeting.length.replace(' ', '-')} video call
                     </span>
                   </div>
                 </div>

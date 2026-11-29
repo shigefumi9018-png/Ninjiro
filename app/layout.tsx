@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Nijiros AI · 虹 · AI for every person, crafted in Tokyo',
+  title: 'Nijiros · 虹 · AI training for everyone, with partners',
   description:
-    'Nijiros is a Tokyo AI startup founded in 2026, building AI that everyone can use and that can handle everything: assistants, autonomous agents, vision, voice and edge AI.',
+    'Nijiros is a Tokyo AI training company founded in 2026. Together with partner companies, schools and governments, we teach people and teams to use AI with confidence.',
 };
 
 export const viewport: Viewport = { themeColor: '#0f0e0c' };

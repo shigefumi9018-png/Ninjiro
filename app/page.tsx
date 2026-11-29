@@ -89,9 +89,9 @@ export default function Home() {
               <span className="eyebrow-line" /> Founded in Tokyo · 2026 · 令和八年
             </p>
             <h1 className="rv" style={{ ['--d' as string]: '.1s' }}>
-              <span className="h1-a">AI for everyone.</span>
+              <span className="h1-a">AI training for everyone.</span>
               <span className="h1-b">
-                Let AI handle <WordFlip words={heroWords} />
+                Master AI for <WordFlip words={heroWords} />
               </span>
             </h1>
             <p className="hero-sub rv" style={{ ['--d' as string]: '.2s' }}>
@@ -105,7 +105,7 @@ export default function Home() {
               </Magnetic>
               <Magnetic>
                 <a href="#arts" className="btn btn-line-light btn-lg" data-cursor="見る Explore">
-                  Explore the platform <Icon name="arrow" size={18} />
+                  Explore our programs <Icon name="arrow" size={18} />
                 </a>
               </Magnetic>
             </div>
@@ -132,7 +132,7 @@ export default function Home() {
           <div className="ribbon-track">
             {Array.from({ length: 4 }).map((_, k) => (
               <span key={k}>
-                <b>AIを、すべての人へ</b> <i>●</i> <em>AI for every person</em> <i>●</i> <b>すべてを、AIに</b> <i>●</i> <em>AI that handles everything</em> <i>●</i>
+                <b>AIの学びを、すべての人へ</b> <i>●</i> <em>AI training for everyone</em> <i>●</i> <b>パートナーと、共に創る</b> <i>●</i> <em>Built with our partners</em> <i>●</i>
               </span>
             ))}
           </div>
@@ -154,17 +154,17 @@ export default function Home() {
                   en="Our philosophy"
                   title={
                     <>
-                      A world where <span className="shu">everyone</span> lives with AI.
+                      A world where <span className="shu">everyone</span> can use AI well.
                     </>
                   }
                 />
                 <p className="lead rv">
-                  Nijiros takes its name from 虹 (niji), “rainbow”. It was founded in Tokyo in 2026 on one belief: AI should not be a privilege. Like a rainbow, it should appear for everyone, in every country, and help with
-                  everything.
+                  Nijiros takes its name from 虹 (niji), meaning “rainbow.” It was founded in Tokyo in 2026 on one belief: knowing how to use AI should not be a privilege. Like a rainbow, these skills should reach everyone, in every
+                  country. We get them there together with partners on the ground.
                 </p>
                 <figure className="quote rv">
                   <blockquote>
-                    Our vision is AI used widely, by everyone. Our goal is to expand across the whole world and grow into a top-class AI company.
+                    Our vision is AI training for everyone, delivered with partners we trust. Our goal is to reach the whole world and grow into a world-class AI training company.
                   </blockquote>
                   <figcaption>
                     <span className="sign-seal">森本</span>
@@ -215,15 +215,15 @@ export default function Home() {
           <div className="wrap">
             <Heading
               light
-              jp="六つの技"
-              en="The platform"
+              jp="注力分野"
+              en="Our focus"
               title={
                 <>
-                  Six arts of AI. <span className="gold">One platform.</span>
+                  AI training <span className="gold">with partners.</span>
                 </>
               }
             />
-            <p className="sec-lead light rv">From a personal assistant in your pocket to agents running global operations, each crafted with care.</p>
+            <p className="sec-lead light rv">Six programs, built and delivered with partner companies, schools and governments. From first steps to building real AI systems.</p>
             <div className="arts-grid">
               {products.map((p, i) => (
                 <div key={p.name} className="rv" style={{ ['--d' as string]: `${(i % 3) * 0.1}s` }}>
@@ -235,7 +235,7 @@ export default function Home() {
                     <h3>{p.name}</h3>
                     <p>{p.text}</p>
                     <a href="#contact" className="art-link" data-cursor="相談 Ask">
-                      Early access <Icon name="arrow" size={15} />
+                      Ask about this program <Icon name="arrow" size={15} />
                     </a>
                   </Tilt>
                 </div>
@@ -248,7 +248,7 @@ export default function Home() {
         <section className="sec washi way">
           <div className="way-mountains" aria-hidden />
           <div className="wrap">
-            <Heading jp="道" en="How we work" title="From first conversation to AI in production, in weeks." center />
+            <Heading jp="道" en="How we work" title="From first conversation to a confident, AI-ready team, in weeks." center />
             <ScrollProgress className="path">
               <span className="path-line" aria-hidden>
                 <span />
@@ -275,11 +275,11 @@ export default function Home() {
                 絵巻
               </span>
               <div>
-                <span className="heading-en">Selected work</span>
+                <span className="heading-en">Partner stories</span>
                 <h2>
                   An emaki of <span className="gold">real impact.</span>
                 </h2>
-                <p>Like a picture scroll, each panel tells a story we are writing with our launch partners. Scroll to unroll →</p>
+                <p>Like a picture scroll, each panel shows the kind of program we are building with partners. Illustrative examples. Scroll to unroll →</p>
               </div>
             </div>
             {work.map((w, i) => (
@@ -308,7 +308,7 @@ export default function Home() {
         {/* ================================ VOICES ================================ */}
         <section className="sec washi voices">
           <div className="wrap">
-            <Heading jp="お客様の声" en="Voices" title="Words from our partners." center />
+            <Heading jp="パートナーの声" en="Voices" title="Words from our partners." center />
             <div className="voice-grid">
               {testimonials.map((t, i) => (
                 <figure key={t.name} className="voice rv" style={{ ['--d' as string]: `${i * 0.1}s` }}>
@@ -340,7 +340,7 @@ export default function Home() {
               }
             />
             <p className="sec-lead light rv">
-              {company.goal} From our home in Tokyo, we are opening {hubs.length - 1} hubs across every continent.
+              {company.goal} Next, we plan to open {hubs.length - 1} training hubs across six continents.
             </p>
             <div className="map-frame rv">
               <span className="corner tl" />
@@ -377,7 +377,7 @@ export default function Home() {
                 </>
               }
             />
-            <p className="sec-lead rv">A Tokyo-born team of researchers, engineers and designers. Hover or tap a card to turn it over.</p>
+            <p className="sec-lead rv">A Tokyo-born team of instructors, researchers, engineers and designers. Hover or tap a card to turn it over.</p>
             <div className="people-grid">
               {team.map((m, i) => (
                 <div key={m.name} className="rv" style={{ ['--d' as string]: `${(i % 3) * 0.08}s` }}>
@@ -408,7 +408,7 @@ export default function Home() {
                         <p>{m.bio}</p>
                         {m.hiring ? (
                           <BookCall className="btn btn-shu btn-sm">
-                            <span className="btn-jp">予約</span> Book {meeting.length} with {m.name.split(' ')[0]}
+                            <span className="btn-jp">予約</span> Book a {meeting.length} call with {m.name.split(' ')[0]}
                           </BookCall>
                         ) : (
                           <span className="sk-place">東京 · Tokyo</span>
@@ -432,7 +432,7 @@ export default function Home() {
                 en="Careers"
                 title={
                   <>
-                    Join the founding team. <span className="gold">Bring AI to eight billion people.</span>
+                    Join the founding team. <span className="gold">Teach the world AI.</span>
                   </>
                 }
               />
@@ -510,7 +510,7 @@ export default function Home() {
           <div className="wrap contact-grid">
             <div className="contact-info">
               <Heading jp="お問い合わせ" en="Contact" title="Let’s begin a conversation." />
-              <p className="sec-lead rv">Tell us what you want AI to handle. We reply within one business day, in your language.</p>
+              <p className="sec-lead rv">Tell us about your team or organization, or how you would like to partner. We reply within one business day, in your language.</p>
               <ul className="info rv">
                 <li>
                   <span className="info-jp">メール</span>
@@ -541,7 +541,7 @@ export default function Home() {
           <div className="cta-enso" aria-hidden />
           <div className="wrap cta-inner rv">
             <span className="cta-brush">さあ、始めよう。</span>
-            <h2>The future is AI for everyone. Begin today.</h2>
+            <h2>The future belongs to people who know AI. Begin today.</h2>
             <div className="cta-btns">
               <Magnetic>
                 <BookCall className="btn btn-shu btn-lg">
@@ -550,7 +550,7 @@ export default function Home() {
               </Magnetic>
               <Magnetic>
                 <a href="#contact" className="btn btn-line-light btn-lg">
-                  Get early access <Icon name="arrow" size={18} />
+                  Become a partner <Icon name="arrow" size={18} />
                 </a>
               </Magnetic>
             </div>
@@ -577,7 +577,7 @@ export default function Home() {
                 <a href="#world">Global</a>
               </div>
               <div>
-                <h5>製品 · Platform</h5>
+                <h5>講座 · Programs</h5>
                 {products.slice(0, 4).map((p) => (
                   <a key={p.name} href="#arts">
                     {p.name}
@@ -585,7 +585,7 @@ export default function Home() {
                 ))}
               </div>
               <div>
-                <h5>連絡 · Contact</h5>
+                <h5>お問い合わせ · Contact</h5>
                 <a href={`tel:${company.phoneHref}`}>{company.phone}</a>
                 <a href={`mailto:${company.email}`}>{company.email}</a>
                 <span>{company.address}</span>
@@ -597,7 +597,7 @@ export default function Home() {
             <Hanko size={92} uid="big" rough={1} />
           </div>
           <div className="foot-bottom">
-            <span>© {company.founded} Nijiros AI 株式会社 · Made in Tokyo, Japan</span>
+            <span>© {company.founded} 株式会社Nijiros · Made in Tokyo, Japan</span>
             <a href="#top">上へ · Back to top ↑</a>
           </div>
         </div>

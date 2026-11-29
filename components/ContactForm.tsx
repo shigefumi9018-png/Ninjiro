@@ -4,9 +4,9 @@ import { useState } from 'react';
 import Icon from './Icon';
 
 const TOPICS = [
-  { en: 'The platform', jp: '製品' },
-  { en: 'AI agents', jp: 'エージェント' },
+  { en: 'Team training', jp: '法人研修' },
   { en: 'Partnership', jp: '提携' },
+  { en: 'Schools', jp: '学校' },
   { en: 'Careers', jp: '採用' },
   { en: 'Press', jp: '取材' },
 ];
@@ -14,6 +14,7 @@ const TOPICS = [
 export default function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
   const [topic, setTopic] = useState(TOPICS[0].en);
+  const [error, setError] = useState('');
 
   if (status === 'sent') {
     return (
@@ -31,13 +32,26 @@ export default function ContactForm() {
   return (
     <form
       className="form"
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
+        setError('');
         setStatus('sending');
-        // Connect to your email service / CRM here.
-        setTimeout(() => setStatus('sent'), 1100);
+        const data = Object.fromEntries(new FormData(e.currentTarget));
+        try {
+          const res = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...data, topic }),
+          });
+          if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Send failed');
+          setStatus('sent');
+        } catch (err) {
+          setError(err instanceof Error ? err.message : 'Send failed');
+          setStatus('idle');
+        }
       }}
     >
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px' }} />
       <fieldset className="topics">
         <legend>ご用件 · Topic</legend>
         {TOPICS.map((t) => (
@@ -72,11 +86,16 @@ export default function ContactForm() {
         <span>
           内容 <em>Message</em>
         </span>
-        <textarea name="message" rows={4} required placeholder="What would you like AI to handle?" />
+        <textarea name="message" rows={4} required placeholder="Who would you like to train, and what should they learn?" />
       </label>
       <button className="btn btn-sumi btn-lg" disabled={status === 'sending'}>
         {status === 'sending' ? '送信中… Sending' : '送信 · Send message'} <Icon name="arrow" size={18} />
       </button>
+      {error && (
+        <p role="alert" style={{ color: '#b3261e', marginTop: 12 }}>
+          {error}. Please try again or email us at hello@nijiros.com.
+        </p>
+      )}
     </form>
   );
 }

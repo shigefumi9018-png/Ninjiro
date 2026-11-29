@@ -1,15 +1,15 @@
 export const company = {
   name: 'Nijiros',
   kanji: '虹',
-  jpTagline: 'AIを、すべての人へ。',
-  tagline: 'AI for every person, crafted in Tokyo.',
+  jpTagline: 'AIの学びを、すべての人へ。',
+  tagline: 'AI training for everyone, with partners. Made in Tokyo.',
   vision:
-    'We imagine a world where AI is used everywhere. Every person has AI by their side and gets real help from it each day, and AI takes care of the work so people can focus on what truly matters.',
-  goal: 'From Tokyo to every corner of the world: grow into one of the top-class AI companies on the planet.',
+    'We teach people and teams to use AI with confidence. Together with partner companies, schools and governments, we bring practical AI skills to everyone, in their own language.',
+  goal: 'From Tokyo to every corner of the world, we aim to become a world-class AI training company, side by side with our partners.',
   founded: 2026,
   email: 'hello@nijiros.com',
-  phone: '+81 3-5843-1176',
-  phoneHref: '+81358431176',
+  phone: '+1 (669) 499-3895',
+  phoneHref: '+16694993895',
   address: 'Minato-ku, Tokyo 106-0032, Japan',
 };
 
@@ -24,65 +24,65 @@ export const meeting = {
 
 export const nav = [
   { id: 'philosophy', label: 'Philosophy', jp: '理念' },
-  { id: 'arts', label: 'Platform', jp: '技' },
+  { id: 'arts', label: 'Programs', jp: '講座' },
   { id: 'emaki', label: 'Work', jp: '実績' },
   { id: 'world', label: 'Global', jp: '世界' },
   { id: 'people', label: 'Team', jp: '仲間' },
   { id: 'join', label: 'Careers', jp: '採用' },
-  { id: 'contact', label: 'Contact', jp: '連絡' },
+  { id: 'contact', label: 'Contact', jp: 'お問い合わせ' },
 ];
 
-export const heroWords = ['everything.', 'your business.', 'your day.', 'the world’s work.'];
+export const heroWords = ['your work.', 'your team.', 'your classroom.', 'your future.'];
 
 export const stats = [
   { value: 2026, suffix: '', label: 'Founded in Tokyo', jp: '創業' },
-  { value: 90, suffix: '+', label: 'Languages understood', jp: '言語' },
-  { value: 120, suffix: '+', label: 'Countries on our path', jp: '国' },
-  { value: 24, suffix: '/7', label: 'AI at your side', jp: '常時' },
+  { value: 6, suffix: '', label: 'Training programs', jp: '講座' },
+  { value: 90, suffix: '+', label: 'Languages we plan to teach in', jp: '言語' },
+  { value: 50, suffix: '+', label: 'Countries by 2029', jp: '国' },
 ];
 
 export const pillars = [
-  { kanji: '夢', reading: 'yume', tag: 'Vision', title: 'AI for every human', text: 'Everyone, everywhere, uses AI and gets help from it. No expertise needed, no one left behind.' },
-  { kanji: '道', reading: 'michi', tag: 'Mission', title: 'AI that handles everything', text: 'We build AI that takes care of work end to end, so people get their time back for what they love.' },
-  { kanji: '頂', reading: 'itadaki', tag: 'Goal', title: 'The summit, worldwide', text: 'Expand across the whole world and grow into a top-class AI company, trusted by billions.' },
+  { kanji: '夢', reading: 'yume', tag: 'Vision', title: 'AI skills for every human', text: 'Everyone, everywhere, knows how to use AI well. No expertise needed, no one left behind.' },
+  { kanji: '道', reading: 'michi', tag: 'Mission', title: 'Training with partners', text: 'We build AI training together with the companies, schools and governments who know their people best.' },
+  { kanji: '頂', reading: 'itadaki', tag: 'Goal', title: 'The summit, worldwide', text: 'Reach every country and grow into a world-class AI training company, trusted by millions of learners.' },
 ];
 
 export const values = [
-  { num: '壱', title: 'Omotenashi', jp: 'おもてなし', text: 'Anticipate needs before they are spoken. AI should feel like gracious hospitality.' },
-  { num: '弐', title: 'Kaizen', jp: '改善', text: 'Small improvements, shipped every day, compound into world-class products.' },
-  { num: '参', title: 'Monozukuri', jp: 'ものづくり', text: 'Craftsmanship in every detail, from model weights to the last pixel.' },
-  { num: '肆', title: 'Wa', jp: '和', text: 'Harmony between people and AI, across every language and culture.' },
+  { num: '壱', title: 'Omotenashi', jp: 'おもてなし', text: 'Anticipate each learner’s needs before they are spoken. Good training feels like gracious hospitality.' },
+  { num: '弐', title: 'Kaizen', jp: '改善', text: 'Small lessons, practiced every day, compound into real mastery.' },
+  { num: '参', title: 'Monozukuri', jp: 'ものづくり', text: 'Craftsmanship in every course, from the first lesson to the final project.' },
+  { num: '肆', title: 'Wa', jp: '和', text: 'Harmony between people and AI, and between us and our partners, across every language and culture.' },
 ];
 
 export const products = [
-  { kanji: '助', name: 'Nijiros Assist', kind: 'Personal AI', text: 'A personal assistant in 90+ languages that writes, plans, learns and gets things done on any device.' },
-  { kanji: '働', name: 'Nijiros Agents', kind: 'Autonomous work', text: 'AI agents that run whole workflows end to end: support, sales operations, finance and back office.' },
-  { kanji: '視', name: 'Nijiros Vision', kind: 'Computer vision', text: 'Understand the physical world through inspection, medical imaging, retail analytics and smart cities.' },
-  { kanji: '声', name: 'Nijiros Voice', kind: 'Speech AI', text: 'Real-time voice AI for call centers, cars and homes, with natural conversation in any accent.' },
-  { kanji: '創', name: 'Nijiros Studio', kind: 'Build & fine-tune', text: 'Train and deploy custom models on your own data, with no code and enterprise guardrails.' },
-  { kanji: '端', name: 'Nijiros Edge', kind: 'On-device AI', text: 'Compact models that run offline on phones, sensors and machines, bringing AI everywhere.' },
+  { kanji: '基', name: 'AI Foundations', kind: 'For everyone', text: 'A friendly first course: what AI is, how to use it safely, and how to get real help from it every day.' },
+  { kanji: '働', name: 'AI at Work', kind: 'For teams', text: 'Hands-on training that brings AI into writing, research, analysis and daily workflows.' },
+  { kanji: '導', name: 'AI Leadership', kind: 'For executives', text: 'Strategy sessions that help leaders decide where AI fits, manage risk and guide change.' },
+  { kanji: '創', name: 'AI Builders', kind: 'For developers', text: 'Technical courses on prompting, agents, fine-tuning and deploying AI on your own data.' },
+  { kanji: '学', name: 'AI Classroom', kind: 'For schools', text: 'Programs for teachers and students, designed with partner schools and universities.' },
+  { kanji: '結', name: 'Partner Academy', kind: 'For partners', text: 'Co-branded courses that partners deliver to their own staff, customers and communities.' },
 ];
 
 export const process = [
-  { num: '一', jp: '発見', title: 'Discover', text: 'We listen first, mapping your people, processes and data to find where AI creates the most value.' },
-  { num: '二', jp: '設計', title: 'Design', text: 'We design AI agents and experiences shaped around your goals and the people who will use them.' },
-  { num: '三', jp: '実装', title: 'Deploy', text: 'Launch in weeks, not years, on secure cloud, on-premise or at the edge.' },
-  { num: '四', jp: '拡大', title: 'Scale', text: 'Expand across teams and countries as the AI keeps learning and improving every day.' },
+  { num: '一', jp: '発見', title: 'Discover', text: 'We listen first, learning about your people, goals and current skills to find where training will matter most.' },
+  { num: '二', jp: '設計', title: 'Design', text: 'Together we shape a training plan around your industry, your tools and your language.' },
+  { num: '三', jp: '研修', title: 'Train', text: 'Live workshops, online courses and hands-on projects, led by our instructors or yours.' },
+  { num: '四', jp: '拡大', title: 'Scale', text: 'Certify in-house trainers and expand across teams and countries, measuring progress along the way.' },
 ];
 
 export const work = [
-  { kanji: '医', title: 'MedFlow', sector: 'Healthcare', result: '63% faster diagnosis', text: 'AI triage and imaging support for partner hospitals.', img: '/art/scene-wave.svg' },
-  { kanji: '金', title: 'LedgerMind', sector: 'Finance', result: '$1.2B fraud blocked', text: 'Real-time risk agents that protect bank customers.', img: '/art/scene-moon.svg' },
-  { kanji: '学', title: 'TutorVerse', sector: 'Education', result: '9M students tutored', text: 'A free AI tutor in 42 languages for every student.', img: '/art/scene-sakura.svg' },
-  { kanji: '農', title: 'GreenYield', sector: 'Agriculture', result: '+28% crop yield', text: 'Satellite and edge AI helping farmers plan each season.', img: '/art/scene-bamboo.svg' },
-  { kanji: '流', title: 'RouteGenius', sector: 'Logistics', result: '41% lower fuel costs', text: 'Planning agents for fleets moving millions of parcels.', img: '/art/scene-fuji.svg' },
-  { kanji: '街', title: 'CityPulse', sector: 'Public sector', result: '2.3× faster services', text: 'AI citizen assistants for permits, benefits and support.', img: '/art/scene-torii.svg' },
+  { kanji: '医', title: 'MedFlow', sector: 'Healthcare', result: '4,000 clinicians trained', text: 'AI literacy and safe-use training with partner hospitals.', img: '/art/scene-wave.svg' },
+  { kanji: '金', title: 'LedgerMind', sector: 'Finance', result: '12,000 staff upskilled', text: 'AI at Work programs for every team at a partner bank.', img: '/art/scene-moon.svg' },
+  { kanji: '学', title: 'TutorVerse', sector: 'Education', result: '1,200 teachers certified', text: 'AI Classroom training with partner school districts.', img: '/art/scene-sakura.svg' },
+  { kanji: '農', title: 'GreenYield', sector: 'Agriculture', result: '30,000 farmers reached', text: 'Mobile AI lessons delivered with farming cooperatives.', img: '/art/scene-bamboo.svg' },
+  { kanji: '流', title: 'RouteGenius', sector: 'Logistics', result: '94% course completion', text: 'Hands-on AI training for planners and dispatch teams.', img: '/art/scene-fuji.svg' },
+  { kanji: '街', title: 'CityPulse', sector: 'Public sector', result: '2,500 civil servants trained', text: 'AI skills programs with city governments.', img: '/art/scene-torii.svg' },
 ];
 
 export const testimonials = [
-  { quote: 'Nijiros agents resolve most of our customer requests instantly, in dozens of languages. Our team finally works on what matters.', name: 'Priya Raman', role: 'COO, NovaRetail Group' },
-  { quote: 'From pilot to rollout in eleven weeks. The most thoughtful AI partner we have ever worked with.', name: 'Thomas Becker', role: 'CDO, Helix Bank' },
-  { quote: 'Every student in our district now has a personal tutor. The results, and the smiles, speak for themselves.', name: 'Amara Nwosu', role: 'Director, BrightPath Schools' },
+  { quote: 'Within a month, our support team was using AI every day, and with good judgment. The training changed how we work.', name: 'Priya Raman', role: 'COO, NovaRetail Group' },
+  { quote: 'From pilot to bank-wide rollout in eleven weeks. The most thoughtful training partner we have worked with.', name: 'Thomas Becker', role: 'CDO, Helix Bank' },
+  { quote: 'Our teachers now bring AI into class naturally. The results, and the smiles, speak for themselves.', name: 'Amara Nwosu', role: 'Director, BrightPath Schools' },
 ];
 
 /** Tokyo HQ plus planned hubs. */
@@ -104,25 +104,25 @@ export const hubs = [
 ];
 
 export const roadmap = [
-  { year: '2026', era: '令和八年', title: 'Founded in Tokyo', text: 'Nijiros is born in Minato with one mission: AI for every person.', now: true },
-  { year: '2027', era: '令和九年', title: 'Japan launch', text: 'Assist and Agents go live for people and businesses nationwide.' },
-  { year: '2028', era: '令和十年', title: 'Asia-Pacific', text: 'Hubs in Seoul, Taipei, Ho Chi Minh City, Singapore and Sydney.' },
-  { year: '2029', era: '令和十一年', title: '50+ countries', text: 'Expansion across Europe, the Middle East, Africa and the Americas.' },
-  { year: '2030', era: '令和十二年', title: '1 billion people', text: 'AI in the hands of a billion people, in their own language.' },
-  { year: '2032', era: '令和十四年', title: 'Top-class global AI', text: 'A world leader in AI with a presence in every country.' },
+  { year: '2026', era: '令和八年', title: 'Founded in Tokyo', text: 'Nijiros is born in Minato with one mission: AI training for everyone.', now: true },
+  { year: '2027', era: '令和九年', title: 'Japan launch', text: 'Our first programs go live with partners across Japan.' },
+  { year: '2028', era: '令和十年', title: 'Asia-Pacific', text: 'Training hubs in Seoul, Taipei, Ho Chi Minh City, Singapore and Sydney.' },
+  { year: '2029', era: '令和十一年', title: '50+ countries', text: 'Partners across Europe, the Middle East, Africa and the Americas.' },
+  { year: '2030', era: '令和十二年', title: '10 million learners', text: 'AI skills in the hands of ten million people, in their own language.' },
+  { year: '2032', era: '令和十四年', title: 'A global leader', text: 'World-class AI training, with partners in every country.' },
 ];
 
 export type Member = { name: string; jp: string; role: string; bio: string; hiring?: boolean };
 
 export const team: Member[] = [
-  { name: 'Sota Morimoto', jp: '森本 蒼太', role: 'Co-founder & CEO', bio: 'Former AI research lead who believes AI should be as universal as electricity.' },
-  { name: 'Hana Fujimoto', jp: '藤本 花', role: 'Co-founder & CTO', bio: 'Built planet-scale systems that serve billions of requests every day.' },
-  { name: 'Dr. Kaito Ishikawa', jp: '石川 海斗', role: 'Chief Scientist', bio: 'Pioneer in multilingual foundation models and efficient learning.' },
-  { name: 'Yui Hayashi', jp: '林 結衣', role: 'Chief Product Officer', bio: 'Turns cutting-edge research into products people love using daily.' },
-  { name: 'Riku Matsumoto', jp: '松本 陸', role: 'Head of Design', bio: 'Crafts calm, beautiful AI experiences rooted in Japanese aesthetics.' },
-  { name: 'Emi Okada', jp: '岡田 恵美', role: 'VP, Global Expansion', bio: 'Has launched products across Asia, Europe and the Americas.' },
-  { name: 'Takumi Inoue', jp: '井上 拓海', role: 'Head of AI Safety', bio: 'Leads responsible AI, alignment and trust programs.' },
-  { name: 'Nanami Kimura', jp: '木村 七海', role: 'Head of Partnerships', bio: 'Connects Nijiros with governments, enterprises and partners worldwide.' },
+  { name: 'Sota Morimoto', jp: '森本 蒼太', role: 'Co-founder & CEO', bio: 'Former AI research lead who believes AI skills should be as universal as reading.' },
+  { name: 'Hana Fujimoto', jp: '藤本 花', role: 'Co-founder & CTO', bio: 'Built planet-scale systems and now builds the tools our learners and partners use every day.' },
+  { name: 'Dr. Kaito Ishikawa', jp: '石川 海斗', role: 'Chief Scientist', bio: 'Pioneer in multilingual AI who turns research into practical lessons.' },
+  { name: 'Yui Hayashi', jp: '林 結衣', role: 'Chief Learning Officer', bio: 'Designs courses that turn cutting-edge AI into everyday skills.' },
+  { name: 'Riku Matsumoto', jp: '松本 陸', role: 'Head of Design', bio: 'Crafts calm, beautiful learning experiences rooted in Japanese aesthetics.' },
+  { name: 'Emi Okada', jp: '岡田 恵美', role: 'VP, Global Expansion', bio: 'Has launched programs across Asia, Europe and the Americas.' },
+  { name: 'Takumi Inoue', jp: '井上 拓海', role: 'Head of AI Safety', bio: 'Leads our responsible-AI curriculum and learner safety.' },
+  { name: 'Nanami Kimura', jp: '木村 七海', role: 'Head of Partnerships', bio: 'Builds training partnerships with companies, schools and governments worldwide.' },
   {
     name: 'Vien Nguyen',
     jp: 'ヴィエン・グエン',
@@ -135,24 +135,24 @@ export const team: Member[] = [
 export const perks = [
   'Hybrid in Tokyo or fully remote',
   'Top-of-market salary and stock options',
-  'Unlimited AI compute for your own ideas',
+  'Unlimited access to leading AI tools',
   'Visa and relocation support to Japan',
   '¥600k yearly learning budget',
-  'Full health and family cover',
+  'Full health and family coverage',
 ];
 
 export const roles = [
-  { title: 'Founding ML Research Scientist', team: 'Research', place: 'Tokyo / Remote' },
-  { title: 'Founding Engineer, AI Agents', team: 'Engineering', place: 'Tokyo / Remote' },
-  { title: 'Product Designer, AI Experiences', team: 'Design', place: 'Tokyo' },
-  { title: 'Global Expansion Lead', team: 'Business', place: 'Tokyo · Singapore' },
-  { title: 'AI Safety Engineer', team: 'Trust & Safety', place: 'Tokyo / Remote' },
+  { title: 'Founding AI Instructor', team: 'Learning', place: 'Tokyo / Remote' },
+  { title: 'Curriculum Designer, AI Programs', team: 'Learning', place: 'Tokyo / Remote' },
+  { title: 'Founding Engineer, Learning Platform', team: 'Engineering', place: 'Tokyo / Remote' },
+  { title: 'Partnerships Lead', team: 'Business', place: 'Tokyo · Singapore' },
+  { title: 'AI Safety Trainer', team: 'Trust & Safety', place: 'Tokyo / Remote' },
 ];
 
 export const faqs = [
-  { q: 'Who can use Nijiros?', a: 'Everyone. Nijiros Assist will have a free plan for individuals, and the platform scales from startups to governments, in 90+ languages on any device.' },
-  { q: 'Can AI really handle my whole workflow?', a: 'In many cases, yes. Nijiros Agents plan, act across your tools and report back, while you stay in control with approvals, guardrails and audit logs.' },
-  { q: 'How do you keep my data safe?', a: 'Data is encrypted, never used to train shared models without consent, and can be hosted in-region. Security is built in from day one.' },
-  { q: 'Do you operate in my country?', a: 'We begin in Japan and are expanding across Asia and the world. Contact us for early access.' },
+  { q: 'Who is Nijiros training for?', a: 'Everyone. We run courses for individuals, teams, executives, developers, teachers and students, from complete beginners to experienced builders, in many languages.' },
+  { q: 'How do partnerships work?', a: 'We design programs together with companies, schools and governments. Our instructors can teach directly, or we certify your own trainers to deliver co-branded courses.' },
+  { q: 'Can you train a team inside my company?', a: 'Yes. We tailor AI at Work and AI Leadership to your industry and tools, with live workshops, online lessons and hands-on projects built on your real tasks.' },
+  { q: 'Do you operate in my country?', a: 'We begin in Japan and are expanding across Asia and the world. Contact us to bring a program to your region.' },
   { q: 'How can I join the team?', a: 'Book a 30-minute call directly with our hiring manager, Vien Nguyen. No cover letter needed.' },
 ];
